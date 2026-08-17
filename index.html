@@ -72,6 +72,14 @@
             color: #94a3b8;
             text-decoration: line-through;
         }
+
+        /* Modal Styles */
+        #protocol-modal {
+            display: none; /* Hidden by default */
+        }
+        #protocol-modal.active {
+            display: flex;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -90,14 +98,18 @@
                     <p class="text-xs text-slate-400 font-medium">NTA Syllabus Hybrid Safety Net Guide</p>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-end">
+                <button onclick="saveProgress()" class="flex items-center gap-2 px-4 py-2 bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-300 rounded-xl text-sm font-semibold transition border border-emerald-900/50 shadow-sm">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span id="save-btn-text">Save Progress</span>
+                </button>
                 <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-xl text-sm font-semibold transition border border-slate-700 shadow-sm">
                     <i data-lucide="printer" class="w-4 h-4"></i>
-                    Print Checklist / Save PDF
+                    Print PDF
                 </button>
-                <button onclick="resetAllProgress()" class="flex items-center gap-2 px-4 py-2 bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 rounded-xl text-sm font-semibold transition border border-rose-900/50">
+                <button onclick="resetAllProgress()" class="flex items-center gap-2 px-4 py-2 bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 rounded-xl text-sm font-semibold transition border border-rose-900/50 shadow-sm">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    Reset Progress
+                    Reset
                 </button>
             </div>
         </div>
@@ -318,6 +330,32 @@
             <p class="flex items-center gap-1">Designed safely for student success <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-500 text-rose-500 inline"></i></p>
         </div>
     </footer>
+
+    <!-- Protocol Warning Modal -->
+    <div id="protocol-modal" class="fixed inset-0 z-[100] items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center mb-4 border border-amber-500/30">
+                <i data-lucide="triangle-alert" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Local File Warning</h3>
+            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                It looks like you opened this file directly from your computer (using <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">file://</code>). 
+                <br><br>
+                Browsers often clear or block local storage for direct files for security reasons, meaning <strong>your progress might be deleted</strong> when you close the tab.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-4 mb-6 border border-slate-800">
+                <p class="text-xs text-slate-400 font-semibold mb-2 uppercase tracking-wider">How to fix this permanently:</p>
+                <ol class="text-sm text-slate-300 list-decimal pl-4 space-y-1">
+                    <li>Follow the <strong class="text-indigo-400">GitHub Publishing Guide</strong> provided.</li>
+                    <li>Host this file on GitHub Pages (it's free).</li>
+                    <li>Access the live dashboard from the new web link!</li>
+                </ol>
+            </div>
+            <button onclick="dismissProtocolModal()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-500/20">
+                I Understand, Continue Anyway
+            </button>
+        </div>
+    </div>
 
     <!-- JSON DATA FOR CHECKLIST -->
     <script>
@@ -880,32 +918,82 @@
 
         let currentSubject = 'math';
         let currentFilter = 'all';
-        const progressState = {};
+        let progressState = {};
+
+        function checkProtocol() {
+            if (window.location.protocol === 'file:') {
+                // If it's a local file, we show the warning but don't strictly block it
+                document.getElementById('protocol-modal').classList.add('active');
+            }
+        }
+
+        function dismissProtocolModal() {
+            document.getElementById('protocol-modal').classList.remove('active');
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('jee2027_checklist_progress', JSON.stringify(progressState));
+                
+                // Visual feedback on save
+                const btnText = document.getElementById('save-btn-text');
+                const originalText = btnText.innerText;
+                btnText.innerText = 'Saved!';
+                setTimeout(() => {
+                    btnText.innerText = originalText;
+                }, 1500);
+
+            } catch (e) {
+                console.error("Local storage error:", e);
+                alert("Could not save progress. This is likely because you are viewing the file locally or your browser is blocking cookies/storage.");
+            }
+        }
 
         // Initialize user progress from localStorage or clean slate
         function initProgress() {
-            // Setup simple clean memory state
+            let parsedState = {};
+            try {
+                const savedState = localStorage.getItem('jee2027_checklist_progress');
+                if (savedState) {
+                    parsedState = JSON.parse(savedState);
+                }
+            } catch(e) {
+                 console.warn("Could not load from local storage.");
+            }
+            
+            // Smart Merge: We loop through the database to ensure all topics exist in state.
+            // This prevents errors if new chapters are added to the database later!
             ['math', 'physics', 'chemistry'].forEach(sub => {
                 database[sub].forEach(ch => {
                     ch.topics.forEach((topic, idx) => {
                         const key = `${ch.id}-t${idx}`;
-                        progressState[key] = false;
+                        if (parsedState[key] === undefined) {
+                            parsedState[key] = false; // default to unchecked
+                        }
                     });
                 });
             });
+            
+            progressState = parsedState;
+            saveProgress(); // Ensure the merged state is saved initially
             updateProgressMetrics();
         }
 
         function toggleTopic(id) {
             progressState[id] = !progressState[id];
+            saveProgress(); // Save to browser storage immediately on click
             updateProgressMetrics();
         }
 
         function resetAllProgress() {
-            Object.keys(progressState).forEach(k => progressState[k] = false);
-            const checkboxes = document.querySelectorAll('.checkbox-pop');
-            checkboxes.forEach(cb => cb.checked = false);
-            updateProgressMetrics();
+            // Ask for confirmation before wiping data
+            if(confirm("Are you sure you want to reset all your progress? This cannot be undone.")) {
+                Object.keys(progressState).forEach(k => progressState[k] = false);
+                const checkboxes = document.querySelectorAll('.checkbox-pop');
+                checkboxes.forEach(cb => cb.checked = false);
+                saveProgress(); // Wipe the browser storage
+                updateProgressMetrics();
+            }
         }
 
         function calculateSubjectProgress(subject) {
@@ -1077,6 +1165,7 @@
 
         // Initialize App
         window.onload = function() {
+            checkProtocol();
             initProgress();
             switchSubject('math');
         };
