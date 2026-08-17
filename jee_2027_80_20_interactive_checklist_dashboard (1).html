@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Main 2027: Interactive 80-20 Checklist Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* CSS for printable checklist formatting */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-layout {
+                display: block !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                background: white !important;
+                color: black !important;
+                border: 1px solid #e2e8f0 !important;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+                box-shadow: none !important;
+            }
+            .print-text {
+                color: #000000 !important;
+            }
+            .print-accent {
+                color: #1e3a8a !important;
+                border-color: #1e3a8a !important;
+            }
+        }
+
+        /* Custom smooth check transition */
+        .checkbox-pop:checked + span {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        /* Modal Styles */
+        #protocol-modal {
+            display: none; /* Hidden by default */
+        }
+        #protocol-modal.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="no-print border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        JEE 2027 80-20 PLANNER
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">NTA Syllabus Hybrid Safety Net Guide</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-end">
+                <button onclick="saveProgress()" class="flex items-center gap-2 px-4 py-2 bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-300 rounded-xl text-sm font-semibold transition border border-emerald-900/50 shadow-sm">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span id="save-btn-text">Save Progress</span>
+                </button>
+                <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-xl text-sm font-semibold transition border border-slate-700 shadow-sm">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    Print PDF
+                </button>
+                <button onclick="resetAllProgress()" class="flex items-center gap-2 px-4 py-2 bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 rounded-xl text-sm font-semibold transition border border-rose-900/50 shadow-sm">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+        
+        <!-- Welcome banner / Doctrine Info Box -->
+        <section class="print-card bg-gradient-to-br from-indigo-950/40 via-slate-900/50 to-slate-950 border border-indigo-900/40 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-24 -top-24 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 space-y-4 max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-900/50 border border-indigo-700/50 rounded-full text-xs font-semibold text-indigo-300">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    BATTLE-TESTED PREPARATION METHOD
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    The Smart "Boundary Leakage" Safety Doctrine
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed print-text">
+                    Welcome to your ultimate preparation dashboard for <strong class="text-indigo-300 font-semibold">JEE Main 2027</strong>. 
+                    NTA regularly tests officially "deleted" topics under the pretext of basic logical deductions or conceptual overlaps. This guide is built to ensure you never get caught off-guard. 
+                    Tackle the <strong class="text-white">Micro-Topics</strong> with deep focus, and read the <strong class="text-amber-400">Safety Net Information</strong> for every chapter to lock in a flawless 99+ percentile.
+                </p>
+                
+                <!-- Quick Metric Trackers -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-4 no-print">
+                    <!-- Overall Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 font-medium block">Overall Progress</span>
+                            <span id="overall-progress-text" class="text-2xl font-bold text-white">0%</span>
+                        </div>
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="24" cy="24" r="20" class="stroke-slate-800" stroke-width="4" fill="transparent"/>
+                                <circle id="overall-progress-ring" cx="24" cy="24" r="20" class="stroke-indigo-500 transition-all duration-300" stroke-width="4" fill="transparent" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+                            </svg>
+                            <i data-lucide="check-circle" class="w-4 h-4 absolute text-indigo-400"></i>
+                        </div>
+                    </div>
+                    <!-- Math Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-emerald-400 font-medium block">Mathematics</span>
+                            <span id="math-progress-text" class="text-2xl font-bold text-white">0%</span>
+                        </div>
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="24" cy="24" r="20" class="stroke-slate-800" stroke-width="4" fill="transparent"/>
+                                <circle id="math-progress-ring" cx="24" cy="24" r="20" class="stroke-emerald-500 transition-all duration-300" stroke-width="4" fill="transparent" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+                            </svg>
+                            <span class="absolute text-[10px] font-bold text-emerald-400">M</span>
+                        </div>
+                    </div>
+                    <!-- Physics Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-sky-400 font-medium block">Physics</span>
+                            <span id="physics-progress-text" class="text-2xl font-bold text-white">0%</span>
+                        </div>
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="24" cy="24" r="20" class="stroke-slate-800" stroke-width="4" fill="transparent"/>
+                                <circle id="physics-progress-ring" cx="24" cy="24" r="20" class="stroke-sky-500 transition-all duration-300" stroke-width="4" fill="transparent" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+                            </svg>
+                            <span class="absolute text-[10px] font-bold text-sky-400">P</span>
+                        </div>
+                    </div>
+                    <!-- Chemistry Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-medium block">Chemistry</span>
+                            <span id="chemistry-progress-text" class="text-2xl font-bold text-white">0%</span>
+                        </div>
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="24" cy="24" r="20" class="stroke-slate-800" stroke-width="4" fill="transparent"/>
+                                <circle id="chemistry-progress-ring" cx="24" cy="24" r="20" class="stroke-amber-500 transition-all duration-300" stroke-width="4" fill="transparent" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+                            </svg>
+                            <span class="absolute text-[10px] font-bold text-amber-400">C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Block & Subject Tabs -->
+        <section class="no-print space-y-4">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <!-- Subject Tabs -->
+                <div class="flex bg-slate-950 p-1.5 rounded-2xl border border-slate-800 w-full md:w-auto overflow-x-auto">
+                    <button id="tab-math" onclick="switchSubject('math')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-lg shadow-emerald-950/50">
+                        <i data-lucide="square-slash" class="w-4 h-4"></i>
+                        Mathematics
+                    </button>
+                    <button id="tab-physics" onclick="switchSubject('physics')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        Physics
+                    </button>
+                    <button id="tab-chemistry" onclick="switchSubject('chemistry')" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                        Chemistry
+                    </button>
+                </div>
+
+                <!-- Strategic Filters -->
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                    <span class="text-xs font-semibold text-slate-400 mr-1">Filter Chapters:</span>
+                    <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-white border border-slate-700">All</button>
+                    <button onclick="setFilter('hyg')" id="filter-hyg" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-rose-400 hover:bg-rose-950/30 border border-rose-950/50">🔥 Giants</button>
+                    <button onclick="setFilter('ek')" id="filter-ek" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-emerald-400 hover:bg-emerald-950/30 border border-emerald-950/50">🎯 Easy Kills</button>
+                    <button onclick="setFilter('rb')" id="filter-rb" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-amber-400 hover:bg-amber-950/30 border border-amber-950/50">🚀 Boosters</button>
+                    <button onclick="setFilter('ieg')" id="filter-ieg" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-sky-400 hover:bg-sky-950/30 border border-sky-950/50">💎 Gems</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Main List of Chapters -->
+        <section id="chapters-container" class="print-layout grid grid-cols-1 gap-6">
+            <!-- Dynamic items generated via Javascript -->
+        </section>
+
+        <!-- Static Framework Highlights (Risk-Yield Matrix + Roadmap) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6">
+            <!-- Risk Yield Matrix Card -->
+            <div class="print-card bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-500/10 text-amber-400 p-2 rounded-xl">
+                        <i data-lucide="grid" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white print-text">The Risk-Yield Matrix</h3>
+                        <p class="text-xs text-slate-400">Maximize execution time against scoring returns</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-2">🔥 High-Yield Giants</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li>• Math: Vectors & 3D, Limits</li>
+                            <li>• Physics: Rotation, Ray Optics</li>
+                            <li>• Chem: GOC, Coordination Chemistry</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">🎯 Easy Kills</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li>• Math: Differential Eq, Quadratics</li>
+                            <li>• Physics: Modern Physics, AC</li>
+                            <li>• Chem: Solutions, Chemical Kinetics</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">🚀 Rank Boosters</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li>• Math: Definite Integration, P&C</li>
+                            <li>• Physics: SHM (Oscillations)</li>
+                            <li>• Chem: Ionic Equilibrium, Electrochemistry</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">💎 Independent Gems</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            <li>• Math: Statistics</li>
+                            <li>• Physics: EM Waves, Error Analysis</li>
+                            <li>• Chem: Organic Purification, Biomolecules</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operational Roadmap Card -->
+            <div class="print-card bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-500/10 text-indigo-400 p-2 rounded-xl">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white print-text">Systematic Phase Roadmap</h3>
+                        <p class="text-xs text-slate-400">Class 11 to Class 12 chronological flow</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-xs">
+                    <div class="border-l-2 border-indigo-500 pl-4 relative space-y-1">
+                        <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 absolute -left-[6px] top-1"></div>
+                        <h4 class="font-bold text-white print-text">Phase 1: Foundation Pillars (Early 11th)</h4>
+                        <p class="text-slate-400">Lock down basic mechanics, Mole Concept, Bonding, Quadratics, and series rules.</p>
+                    </div>
+                    <div class="border-l-2 border-indigo-500 pl-4 relative space-y-1">
+                        <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 absolute -left-[6px] top-1"></div>
+                        <h4 class="font-bold text-white print-text">Phase 2: Core Peak (Late 11th)</h4>
+                        <p class="text-slate-400">Transition into GOC, Hydrocarbons, Coordinate geometry, Rotational dynamics, and thermodynamics.</p>
+                    </div>
+                    <div class="border-l-2 border-indigo-500 pl-4 relative space-y-1">
+                        <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 absolute -left-[6px] top-1"></div>
+                        <h4 class="font-bold text-white print-text">Phase 3: Concept Launch (Early 12th)</h4>
+                        <p class="text-slate-400">Tackle limits and differential calculus, solutions, electrostatics, kinetics, and circuit loops.</p>
+                    </div>
+                    <div class="border-l-2 border-indigo-500 pl-4 relative space-y-1">
+                        <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 absolute -left-[6px] top-1"></div>
+                        <h4 class="font-bold text-white print-text">Phase 4: High-Yield Lockdown (Late 12th)</h4>
+                        <p class="text-slate-400">Seal 3D Geometry, Vectors, Coordination Chemistry, Wave/Ray Optics, and Modern Physics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print mt-auto border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© JEE Main 2027 Ultimate 80-20 Interactive Checklist Blueprint.</p>
+            <p class="flex items-center gap-1">Designed safely for student success <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-500 text-rose-500 inline"></i></p>
+        </div>
+    </footer>
+
+    <!-- Protocol Warning Modal -->
+    <div id="protocol-modal" class="fixed inset-0 z-[100] items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center mb-4 border border-amber-500/30">
+                <i data-lucide="triangle-alert" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Local File Warning</h3>
+            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                It looks like you opened this file directly from your computer (using <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">file://</code>). 
+                <br><br>
+                Browsers often clear or block local storage for direct files for security reasons, meaning <strong>your progress might be deleted</strong> when you close the tab.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-4 mb-6 border border-slate-800">
+                <p class="text-xs text-slate-400 font-semibold mb-2 uppercase tracking-wider">How to fix this permanently:</p>
+                <ol class="text-sm text-slate-300 list-decimal pl-4 space-y-1">
+                    <li>Follow the <strong class="text-indigo-400">GitHub Publishing Guide</strong> provided.</li>
+                    <li>Host this file on GitHub Pages (it's free).</li>
+                    <li>Access the live dashboard from the new web link!</li>
+                </ol>
+            </div>
+            <button onclick="dismissProtocolModal()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-500/20">
+                I Understand, Continue Anyway
+            </button>
+        </div>
+    </div>
+
+    <!-- JSON DATA FOR CHECKLIST -->
+    <script>
+        const database = {
+            math: [
+                {
+                    id: "m1",
+                    priority: 1,
+                    title: "Vector Algebra",
+                    category: "hyg",
+                    weight: "1 - 2 Qs",
+                    topics: [
+                        "Vector projections (Proj_b a = (a·b)/|b|)",
+                        "Linear independence & Coplanar Vector system relations",
+                        "Finding a vector coplanar with two vectors and perpendicular to another"
+                    ],
+                    safety: "Scalar Triple Product (STP) is officially deleted, but you MUST study it. NTA routinely tests STP under the guise of 3x3 Determinants of vectors."
+                },
+                {
+                    id: "m2",
+                    priority: 2,
+                    title: "Three-Dimensional Geometry (3D)",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Shortest distance between skew lines (d = |(a₂-a₁)·(b₁×b₂)| / |b₁×b₂|)",
+                        "Foot of the perpendicular and image of a point relative to lines"
+                    ],
+                    safety: "Equations of Planes are labeled as deleted, but you should understand the general equation (ax+by+cz+d=0). This makes visual calculations of skew lines much cleaner."
+                },
+                {
+                    id: "m3",
+                    priority: 3,
+                    title: "Matrices & Determinants",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Cramer's Rule for systems of linear equations (Δ = 0 conditions)",
+                        "Matrix Equations evaluated using adjoint properties (|adj(A)| = |A|^(n-1))"
+                    ],
+                    safety: "Properties of Determinants are deleted, but still tested. Solve complex algebraic determinants in paper shifts by substituting simple variables (e.g., a=1, b=2, c=3)."
+                },
+                {
+                    id: "m4",
+                    priority: 4,
+                    title: "Definite Integration",
+                    category: "rb",
+                    weight: "1 - 2 Qs",
+                    topics: [
+                        "Newton-Leibniz Formula (d/dx ∫ f(t)dt)",
+                        "King's Integral Property (∫_a^b f(x)dx = ∫_a^b f(a+b-x)dx)"
+                    ],
+                    safety: "Definite Integral as a Limit of a Sum is safely skippable. NTA strictly respects this deletion due to tedious calculations."
+                },
+                {
+                    id: "m5",
+                    priority: 5,
+                    title: "Differential Equations",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "First-Order Linear Differential Equations (I.F. = e^(∫Pdx))",
+                        "Variable Separable methods with functional substitutions"
+                    ],
+                    safety: "Study the basics of slope properties (m = dy/dx) as they interface directly with Coordinate Geometry."
+                },
+                {
+                    id: "m6",
+                    priority: 6,
+                    title: "Sequences & Series",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Applications of AM >= GM inequality for extrema problems",
+                        "Sum computation of infinite Geometric Progressions (G.P.)"
+                    ],
+                    safety: "AGP and sums of special series (∑n, ∑n², ∑n³) are officially deleted, but NTA frequently hides them in questions using the 'Method of Difference' (multiplying series by r and subtracting). Make sure you practice this algebraic trick!"
+                },
+                {
+                    id: "m7",
+                    priority: 7,
+                    title: "Binomial Theorem",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Exact detection of the term independent of variable x",
+                        "High-order remainder and divisibility proofs using binomial expansions"
+                    ],
+                    safety: "Binomial coefficient properties (like C₁ + 2C₂ + ...) are deleted. Ensure you learn basic derivative proofs for binomial equations as a quick fallback strategy."
+                },
+                {
+                    id: "m8",
+                    priority: 8,
+                    title: "Probability",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Conditional Probability applications",
+                        "Bayes' Theorem and total probability configurations for word problems"
+                    ],
+                    safety: "Binomial Distribution is deleted and highly isolated, so NTA strictly avoids sneaking this back into the shifts."
+                },
+                {
+                    id: "m9",
+                    priority: 9,
+                    title: "Statistics",
+                    category: "ieg",
+                    weight: "1 Qs",
+                    topics: [
+                        "Calculation of mean, variance, and standard deviation for data sets"
+                    ],
+                    safety: "Understand the math of data modifications: adding a constant k shifts the mean (μ+k) but keeps variance constant; multiplying by k shifts variance by k²."
+                },
+                {
+                    id: "m10",
+                    priority: 10,
+                    title: "Quadratic Equations",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Newton's Formula for roots (a_n = pα^n + qβ^n)",
+                        "Common roots criteria and absolute Location of Roots parameters"
+                    ],
+                    safety: "Square roots of complex numbers are deleted. Bypass manual derivations on options by squaring standard choices directly to match inputs."
+                },
+                {
+                    id: "m11",
+                    priority: 11,
+                    title: "Limits, Continuity & Differentiability",
+                    category: "hyg",
+                    weight: "1 - 2 Qs",
+                    topics: [
+                        "L'Hopital's Rule evaluations mapped alongside indeterminate forms (1^∞)",
+                        "Variable continuity calculations across piecewise boundaries"
+                    ],
+                    safety: "Rolle's Theorem & LMVT are deleted. Keep your main practice focused on standard piecewise differentiability limits."
+                },
+                {
+                    id: "m12",
+                    priority: 12,
+                    title: "Area Under Curve",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Area bounded between standard conic shapes and linear paths (e.g., y² = 4ax and y = mx)"
+                    ],
+                    safety: "Symmetric shortcuts: Memorize that the area bounded between mutual parabolas y²=4ax and x²=4by is 16ab/3 to save crucial minutes."
+                },
+                {
+                    id: "m13",
+                    priority: 13,
+                    title: "Straight Lines",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Orthocenter, Centroid, and Circumcenter configurations along the Euler Line (2:1)",
+                        "Precise coordinate mapping of a point's image across linear paths"
+                    ],
+                    safety: "Family of lines (L₁ + λL₂ = 0) is an essential coordinate asset. Study it completely as it simplifies intersection calculations immensely."
+                },
+                {
+                    id: "m14",
+                    priority: 14,
+                    title: "Functions",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Advanced Domain and Range evaluations of complex compositions",
+                        "Classifying functional properties: Injective (One-One) and Surjective (Onto)"
+                    ],
+                    safety: "Inverse Trig properties are deleted. Target only basic domain/range definitions of ITF functions, omitting simplification identities."
+                },
+                {
+                    id: "m15",
+                    priority: 15,
+                    title: "Permutations & Combinations (P&C)",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Bound constraint distribution and circular permutations",
+                        "Calculating alphabetical dictionary rank values with and without character repetition"
+                    ],
+                    safety: "Derangements (Dn) are officially out, but learn the formula as a safety net. It takes 1 minute and prevents easy mark loss in advanced probability."
+                }
+            ],
+            physics: [
+                {
+                    id: "p1",
+                    priority: 1,
+                    title: "Modern Physics (Dual Nature + Atoms & Nuclei)",
+                    category: "hyg",
+                    weight: "3 Qs",
+                    topics: [
+                        "Einstein's Photoelectric Equation (K_max = hν - φ)",
+                        "de Broglie wavelength of charged particles (λ = h / √(2mK))",
+                        "Bohr's Atomic Model energy states & Rydberg spectral transitions"
+                    ],
+                    safety: "Radioactivity decay formulas (N = N₀e^(-λt)) are deleted in physics but are IDENTICAL to first-order kinetics in Chemistry. Study it! NTA regularly slips radioactivity back under chemistry."
+                },
+                {
+                    id: "p2",
+                    priority: 2,
+                    title: "Current Electricity",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Charge drift velocity and mobility parameters (I = nAev_d)",
+                        "Resistance equivalency of symmetric networks & bridges",
+                        "Meter Bridge balanced system equations"
+                    ],
+                    safety: "Potentiometer is deleted, but understand the concept of Potential Gradient (x = V/L). It can be used to solve complex circuit loop questions with standard KVL."
+                },
+                {
+                    id: "p3",
+                    priority: 3,
+                    title: "Electrostatics & Capacitance",
+                    category: "hyg",
+                    weight: "2 - 3 Qs",
+                    topics: [
+                        "Dipole fields, orientations, and rotation potentials",
+                        "Gauss's Law flux assessments across closed geometries",
+                        "Dielectric material insertion profiles inside active/isolated capacitors"
+                    ],
+                    safety: "Plate attractive force equations (F = Q² / (2Aε₀)) are easily derived from electric fields. Memorize it to speed up mechanics-electrostatic questions."
+                },
+                {
+                    id: "p4",
+                    priority: 4,
+                    title: "Magnetic Effects of Current",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Biot-Savart geometric field integration along current loops & wires",
+                        "Vector force equations on drifting dynamic charges inside magnetic field fields"
+                    ],
+                    safety: "Cyclotron is deleted and has zero algebraic leakage risk. Skip the descriptive layouts safely."
+                },
+                {
+                    id: "p5",
+                    priority: 5,
+                    title: "Thermodynamics & KTG",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Cyclic PV indicators work done determinations",
+                        "First Law of Thermodynamics (Q = ΔU + W)",
+                        "Degrees of freedom relations & Mean Free Path variables"
+                    ],
+                    safety: "Carnot Engine and Efficiency are deleted in physics, but because of massive overlaps with Chemistry thermodynamics (entropy and spontaneity), study the formula η = 1 - T_C/T_H."
+                },
+                {
+                    id: "p6",
+                    priority: 6,
+                    title: "Alternating Current (AC)",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Resonance criteria in Series LCR networks (X_L = X_C)",
+                        "Power factors and Wattless current dynamics in active loops"
+                    ],
+                    safety: "Quality Factor (Q) is deleted. Learn the simple direct-formula expression Q = (1/R)√(L/C) as cheap insurance."
+                },
+                {
+                    id: "p7",
+                    priority: 7,
+                    title: "Electromagnetic Waves",
+                    category: "ieg",
+                    weight: "1 Qs",
+                    topics: [
+                        "Cross-product vector matching for electromagnetic waves (propagation along E x B direction)",
+                        "Displacement current equations"
+                    ],
+                    safety: "EM spectrum ordering: Memorize wavelength and frequency scales using mnemonics to guarantee effortless scores."
+                },
+                {
+                    id: "p8",
+                    priority: 8,
+                    title: "Gravitation",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Acceleration due to gravity alterations under altitudinal levels and core depth transitions",
+                        "Kepler's Third Law planetary orbit equations (T² ∝ r³)"
+                    ],
+                    safety: "Geostationary Satellites: Disregard extensive text calculations, but remember that the orbital time period is always 24 hours."
+                },
+                {
+                    id: "p9",
+                    priority: 9,
+                    title: "Semiconductors",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Synthesis of combined Logic Gates structures alongside their evaluation truth tables",
+                        "Zener Diode circuit performance as a shunt voltage regulator"
+                    ],
+                    safety: "Transistor CE amplifiers are safely deleted. They require too much theory to slip into current papers."
+                },
+                {
+                    id: "p10",
+                    priority: 10,
+                    title: "Ray Optics",
+                    category: "rb",
+                    weight: "1 - 2 Qs",
+                    topics: [
+                        "Total Internal Reflection (TIR) limits and calculations across layered media",
+                        "Prism minimum deviation equations (δ_min)",
+                        "Lens Maker's optical parameters and equivalent composite configurations"
+                    ],
+                    safety: "Resolving power of microscopes/telescopes is deleted. It holds minimal mathematical leakage potential. Skip safely."
+                },
+                {
+                    id: "p11",
+                    priority: 11,
+                    title: "Wave Optics",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Young's Double Slit Experiment (YDSE) phase patterns, fringe widths, and paths difference",
+                        "Brewster's polarization law boundary (μ = tan i_p)"
+                    ],
+                    safety: "Diffraction single-slit minima positioning equations (a sinθ = nλ) should still be studied to ensure YDSE questions with overlapping apertures don't cause confusion."
+                },
+                {
+                    id: "p12",
+                    priority: 12,
+                    title: "Units, Dimensions & Errors",
+                    category: "ieg",
+                    weight: "1 Qs",
+                    topics: [
+                        "Principle of Dimensional Homogeneity mapping within composite physics relations",
+                        "Error propagation rules under fractional exponents",
+                        "Reading metrics on Vernier Calipers and Screw Gauges"
+                    ],
+                    safety: "Vernier Calipers and Screw Gauge are now explicitly shifted under 'Practical Physics.' Expect high priority testing frequencies!"
+                },
+                {
+                    id: "p13",
+                    priority: 13,
+                    title: "Rotational Motion",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Parallel and Perpendicular Axis Theorems applied on composite symmetrical structures",
+                        "Conservation of Angular Momentum criteria during shape modifications"
+                    ],
+                    safety: "Rolling on incline: Memorize the acceleration shortcut formula a = g sinθ / (1 + I/(mR²)). It saves massive calculation steps on force dynamics."
+                },
+                {
+                    id: "p14",
+                    priority: 14,
+                    title: "SHM (Oscillations)",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Kinematic speed/potential equations mapped along SHM coordinates",
+                        "Spring-mass oscillations in series/parallel patterns"
+                    ],
+                    safety: "Damped Oscillations are deleted. Omit complex fluid drag mechanics safely."
+                },
+                {
+                    id: "p15",
+                    priority: 15,
+                    title: "Work, Energy & Power",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Work-Energy Theorem equations (∑W = ΔK)",
+                        "Continuous power transmission equations driven by variable/constant vectors"
+                    ],
+                    safety: "Potential energy curves: Master how stable/unstable configurations translate into potential gradients (F = -dU/dx, d²U/dx² > 0 for stable)."
+                }
+            ],
+            chemistry: [
+                {
+                    id: "c1",
+                    priority: 1,
+                    title: "Coordination Compounds",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "IUPAC nomenclature rules and spatial stereoisomerism tracking (optical/geometrical)",
+                        "Crystal Field Stabilization Energy (CFSE) configurations",
+                        "Magnetic moment spin measurements (μ = √(n(n+2)))"
+                    ],
+                    safety: "Synergic bonding in metal carbonyl structures is deleted but highly tested. NTA considers it basic atomic overlap of organic/inorganic bonds."
+                },
+                {
+                    id: "c2",
+                    priority: 2,
+                    title: "General Organic Chemistry (GOC)",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Inductive, resonance, electromeric, and hyperconjugation displacement mechanisms",
+                        "Stability classifications of reaction intermediates",
+                        "Acid-Base comparative strength rankings"
+                    ],
+                    safety: "Tautomerism: Must study deeply. This is a primary tool to solve Aldehyde/Ketone questions, despite omission from early syllabus lists."
+                },
+                {
+                    id: "c3",
+                    priority: 3,
+                    title: "Chemical Bonding",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "VSEPR geometries and molecular shape orientations",
+                        "Central atomic hybridization profiles",
+                        "Molecular Orbital Theory (MOT) parameters for diatomic systems"
+                    ],
+                    safety: "Hydrogen bonding strength comparisons (intramolecular vs intermolecular boiling points) frequently show up on exam shifts."
+                },
+                {
+                    id: "c4",
+                    priority: 4,
+                    title: "Chemical Kinetics",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "First-order integrated kinetics equations & half-life parameters",
+                        "Arrhenius Activation Energy equations (k = Ae^(-E_a/RT)) and visual layouts"
+                    ],
+                    safety: "Tabular initial concentration rate arrays: Ensure you are fast at calculating multi-reactant orders from empirical columns."
+                },
+                {
+                    id: "c5",
+                    priority: 5,
+                    title: "Solutions & Colligative Properties",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Raoult's Law deviations (positive vs negative tracking)",
+                        "Boiling/Freezing point adjustments calculated alongside van 't Hoff factor (i)"
+                    ],
+                    safety: "Abnormal molar mass calculation: Always determine (i) first; skipping this factor represents the #1 cause of lost marks here."
+                },
+                {
+                    id: "c6",
+                    priority: 6,
+                    title: "Electrochemistry",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Nernst Equation potential calculations (E = E° - (0.059/n)logQ)",
+                        "Kohlrausch's Ionic conductance equations for infinite dilutions"
+                    ],
+                    safety: "Lead batteries and dry cells structure are deleted. Safely skip chemical layouts of physical batteries."
+                },
+                {
+                    id: "c7",
+                    priority: 7,
+                    title: "Aldehydes, Ketones & Acids",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Famous reactions: Aldol Condensation, Cannizzaro, Clemmensen and Wolff-Kishner",
+                        "Nucleophilic addition reaction velocity rankings"
+                    ],
+                    safety: "Positive Haloform reactions: Ensure you know exactly which groupings (e.g. active CH₃-CO-) give valid positive iodoform tests."
+                },
+                {
+                    id: "c8",
+                    priority: 8,
+                    title: "d- and f-Block Elements",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Lanthanoid Contraction atomic radii contractions",
+                        "Synthesis chemistry and oxidizing profiles of KMnO₄ and K₂Cr₂O₇"
+                    ],
+                    safety: "Transition metal colors: Correlate ionic color outputs directly with unpaired d-electrons transitions."
+                },
+                {
+                    id: "c9",
+                    priority: 9,
+                    title: "Atomic Structure",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Rydberg emission calculations for atomic transitions",
+                        "Quantum Number parameters and Heisenberg uncertainty restrictions"
+                    ],
+                    safety: "Historical Thomson and Rutherford models are safely out. Skip early theories completely."
+                },
+                {
+                    id: "c10",
+                    priority: 10,
+                    title: "Chemical & Ionic Equilibrium",
+                    category: "rb",
+                    weight: "1 - 2 Qs",
+                    topics: [
+                        "Le Chatelier shift predictions for variable volume/pressures",
+                        "Buffer solutions pH (Henderson's equation) & Solubility Products (K_sp)"
+                    ],
+                    safety: "Salt Hydrolysis: Learn quick pH shortcuts for weak-acid/strong-base salts to bypass tedious real-time integration steps."
+                },
+                {
+                    id: "c11",
+                    priority: 11,
+                    title: "Purification of Organic Compounds",
+                    category: "ieg",
+                    weight: "1 Qs",
+                    topics: [
+                        "Lassaigne's qualitative nitrogen, sulfur, and halogens indicators",
+                        "Quantitative calculation formulas from Dumas, Kjeldahl, and Carius protocols"
+                    ],
+                    safety: "Chromatographic RF value formulas are now high-priority as this is categorized under active Practical Chemistry parameters."
+                },
+                {
+                    id: "c12",
+                    priority: 12,
+                    title: "Biomolecules",
+                    category: "ieg",
+                    weight: "1 Qs",
+                    topics: [
+                        "Distinguishing reducing and non-reducing sugars via structural hemiacetal checks",
+                        "Zwitterions configurations and peptide bond couplings of standard amino acids"
+                    ],
+                    safety: "Polymers and Chemistry in Everyday Life are strictly deleted and never show up. Do not waste a single second reviewing them."
+                },
+                {
+                    id: "c13",
+                    priority: 13,
+                    title: "Thermodynamics & Thermochemistry",
+                    category: "rb",
+                    weight: "1 Qs",
+                    topics: [
+                        "Spontaneity calculations via Gibbs free energy transformations (ΔG = ΔH - TΔS)",
+                        "Hess's Law composite enthalpy calculations"
+                    ],
+                    safety: "Surrounding entropy relations: Always keep the basic formula ΔS_surr = -ΔH_sys/T active to prevent simple conceptual test trap errors."
+                },
+                {
+                    id: "c14",
+                    priority: 14,
+                    title: "Hydrocarbons",
+                    category: "hyg",
+                    weight: "2 Qs",
+                    topics: [
+                        "Alkene/Alkyne Ozonolysis oxidation fragmentation mapping",
+                        "Markovnikov vs Free Radical Anti-Markovnikov addition paths",
+                        "Aromatic Friedel-Crafts functional mechanisms"
+                    ],
+                    safety: "Butane conformational energy stability curves: Study staggered vs eclipsed energy barriers as NTA considers this a basic structural topic."
+                },
+                {
+                    id: "c15",
+                    priority: 15,
+                    title: "Periodic Table & Periodicity",
+                    category: "ek",
+                    weight: "1 Qs",
+                    topics: [
+                        "Anomalous trends: Electron gain enthalpy shifts (Cl > F) and Ionization Energy configurations (N > O)"
+                    ],
+                    safety: "s-Block is completely deleted. Do not study isolated reactions of sodium or calcium compounds. Basic periodic trends are sufficient."
+                }
+            ]
+        };
+
+        let currentSubject = 'math';
+        let currentFilter = 'all';
+        let progressState = {};
+
+        function checkProtocol() {
+            if (window.location.protocol === 'file:') {
+                // If it's a local file, we show the warning but don't strictly block it
+                document.getElementById('protocol-modal').classList.add('active');
+            }
+        }
+
+        function dismissProtocolModal() {
+            document.getElementById('protocol-modal').classList.remove('active');
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('jee2027_checklist_progress', JSON.stringify(progressState));
+                
+                // Visual feedback on save
+                const btnText = document.getElementById('save-btn-text');
+                const originalText = btnText.innerText;
+                btnText.innerText = 'Saved!';
+                setTimeout(() => {
+                    btnText.innerText = originalText;
+                }, 1500);
+
+            } catch (e) {
+                console.error("Local storage error:", e);
+                alert("Could not save progress. This is likely because you are viewing the file locally or your browser is blocking cookies/storage.");
+            }
+        }
+
+        // Initialize user progress from localStorage or clean slate
+        function initProgress() {
+            let parsedState = {};
+            try {
+                const savedState = localStorage.getItem('jee2027_checklist_progress');
+                if (savedState) {
+                    parsedState = JSON.parse(savedState);
+                }
+            } catch(e) {
+                 console.warn("Could not load from local storage.");
+            }
+            
+            // Smart Merge: We loop through the database to ensure all topics exist in state.
+            // This prevents errors if new chapters are added to the database later!
+            ['math', 'physics', 'chemistry'].forEach(sub => {
+                database[sub].forEach(ch => {
+                    ch.topics.forEach((topic, idx) => {
+                        const key = `${ch.id}-t${idx}`;
+                        if (parsedState[key] === undefined) {
+                            parsedState[key] = false; // default to unchecked
+                        }
+                    });
+                });
+            });
+            
+            progressState = parsedState;
+            saveProgress(); // Ensure the merged state is saved initially
+            updateProgressMetrics();
+        }
+
+        function toggleTopic(id) {
+            progressState[id] = !progressState[id];
+            saveProgress(); // Save to browser storage immediately on click
+            updateProgressMetrics();
+        }
+
+        function resetAllProgress() {
+            // Ask for confirmation before wiping data
+            if(confirm("Are you sure you want to reset all your progress? This cannot be undone.")) {
+                Object.keys(progressState).forEach(k => progressState[k] = false);
+                const checkboxes = document.querySelectorAll('.checkbox-pop');
+                checkboxes.forEach(cb => cb.checked = false);
+                saveProgress(); // Wipe the browser storage
+                updateProgressMetrics();
+            }
+        }
+
+        function calculateSubjectProgress(subject) {
+            let total = 0;
+            let completed = 0;
+            database[subject].forEach(ch => {
+                ch.topics.forEach((topic, idx) => {
+                    total++;
+                    if (progressState[`${ch.id}-t${idx}`]) completed++;
+                });
+            });
+            return total === 0 ? 0 : Math.round((completed / total) * 100);
+        }
+
+        function updateProgressMetrics() {
+            const mathVal = calculateSubjectProgress('math');
+            const physVal = calculateSubjectProgress('physics');
+            const chemVal = calculateSubjectProgress('chemistry');
+            const overallVal = Math.round((mathVal + physVal + chemVal) / 3);
+
+            // Update Text
+            document.getElementById('math-progress-text').innerText = `${mathVal}%`;
+            document.getElementById('physics-progress-text').innerText = `${physVal}%`;
+            document.getElementById('chemistry-progress-text').innerText = `${chemVal}%`;
+            document.getElementById('overall-progress-text').innerText = `${overallVal}%`;
+
+            // Update SVG Rings (Circumference is 2 * PI * r = 125.6)
+            setRingOffset('math-progress-ring', mathVal);
+            setRingOffset('physics-progress-ring', physVal);
+            setRingOffset('chemistry-progress-ring', chemVal);
+            setRingOffset('overall-progress-ring', overallVal);
+        }
+
+        function setRingOffset(elementId, percentage) {
+            const circle = document.getElementById(elementId);
+            const r = 20;
+            const circumference = 2 * Math.PI * r;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function switchSubject(subject) {
+            currentSubject = subject;
+            
+            // Toggle active tabs style
+            ['math', 'physics', 'chemistry'].forEach(sub => {
+                const tab = document.getElementById(`tab-${sub}`);
+                if (sub === subject) {
+                    let colorClass = 'bg-emerald-600 shadow-emerald-950/50';
+                    if (subject === 'physics') colorClass = 'bg-sky-600 shadow-sky-950/50';
+                    if (subject === 'chemistry') colorClass = 'bg-amber-600 shadow-amber-950/50';
+
+                    tab.className = `flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${colorClass} text-white shadow-lg`;
+                } else {
+                    tab.className = `flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-slate-200 transition-all duration-200`;
+                }
+            });
+
+            renderChapters();
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Adjust styles
+            ['all', 'hyg', 'ek', 'rb', 'ieg'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.classList.add('bg-slate-800', 'text-white');
+                    btn.classList.remove('bg-slate-950');
+                } else {
+                    btn.classList.remove('bg-slate-800', 'text-white');
+                    btn.classList.add('bg-slate-950');
+                }
+            });
+
+            renderChapters();
+        }
+
+        function getCategoryLabel(category) {
+            switch(category) {
+                case 'hyg': return { text: '🔥 HIGH-YIELD GIANT', class: 'bg-rose-950/50 text-rose-300 border-rose-900/50' };
+                case 'ek': return { text: '🎯 EASY KILL', class: 'bg-emerald-950/50 text-emerald-300 border-emerald-900/50' };
+                case 'rb': return { text: '🚀 RANK BOOSTER', class: 'bg-amber-950/50 text-amber-300 border-amber-900/50' };
+                case 'ieg': return { text: '💎 INDEPENDENT GEM', class: 'bg-sky-950/50 text-sky-300 border-sky-900/50' };
+                default: return { text: 'GENERAL', class: 'bg-slate-800 text-slate-300' };
+            }
+        }
+
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = '';
+
+            const list = database[currentSubject];
+            const filteredList = currentFilter === 'all' ? list : list.filter(ch => ch.category === currentFilter);
+
+            if (filteredList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-slate-950/30 border border-slate-900 rounded-3xl">
+                        <i data-lucide="info" class="w-8 h-8 text-slate-600 mx-auto mb-3"></i>
+                        <p class="text-slate-400 text-sm font-medium">No chapters matched this filter criteria.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredList.forEach(ch => {
+                const badge = getCategoryLabel(ch.category);
+                
+                // Build topics markup
+                let topicsMarkup = '';
+                ch.topics.forEach((topic, idx) => {
+                    const cbId = `${ch.id}-t${idx}`;
+                    const isChecked = progressState[cbId] ? 'checked' : '';
+                    topicsMarkup += `
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-900/40 cursor-pointer transition border border-transparent hover:border-slate-800/40">
+                            <input type="checkbox" id="${cbId}" ${isChecked} onchange="toggleTopic('${cbId}')" class="checkbox-pop mt-1 w-4 h-4 rounded border-slate-700 bg-slate-950 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-slate-900">
+                            <span class="text-slate-300 text-sm select-none leading-relaxed print-text">${topic}</span>
+                        </label>
+                    `;
+                });
+
+                const cardMarkup = `
+                    <div class="print-card bg-slate-950 border border-slate-800/80 rounded-3xl p-6 hover:border-slate-700/60 transition duration-300 shadow-xl space-y-4">
+                        
+                        <!-- Header row -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-900">
+                            <div class="flex items-center gap-3">
+                                <span class="print-accent flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-950 text-indigo-400 border border-indigo-900/50 font-bold text-sm">
+                                    ${ch.priority}
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-extrabold text-white print-text">${ch.title}</h3>
+                                    <span class="text-xs text-slate-400 font-medium">Weightage: ${ch.weight}</span>
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider border ${badge.class}">
+                                ${badge.text}
+                            </span>
+                        </div>
+
+                        <!-- Micro topics list -->
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2 px-1">Guaranteed Micro-Topics</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                ${topicsMarkup}
+                            </div>
+                        </div>
+
+                        <!-- Safety net drawer info -->
+                        <div class="bg-amber-950/20 border border-amber-900/30 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
+                                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                                ⚠️ NTA BOUNDARY SAFETY NET GUIDELINE
+                            </div>
+                            <p class="text-xs text-amber-200/80 leading-relaxed print-text">
+                                ${ch.safety}
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                container.insertAdjacentHTML('beforeend', cardMarkup);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Initialize App
+        window.onload = function() {
+            checkProtocol();
+            initProgress();
+            switchSubject('math');
+        };
+    </script>
+</body>
+</html>
