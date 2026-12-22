@@ -92,4 +92,128 @@ const exam=new Date('2027-01-22T09:00:00+05:30');
 function countdown(){const ms=exam-new Date();if(ms<=0){document.getElementById('countdown').textContent='Exam day';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);document.getElementById('countdown').textContent=d+'d '+h+'h'}
 countdown();window.setInterval(countdown,60000);
 renderPhases();renderRoutine();renderMocks();updateProgress();
+
+/* SHAKTI COMMAND CENTRE: date-wise prep, 10 MTGs, Arihant chapter ledger */
+const DAY_MILESTONES=['m1','m2','m3','m1','m2','m3','m4','m5','m6','m7','m8','m9','m4','m5','m6','m8','m9','m10','m11','m13','m14','m12','m10','m11','m13','m14','m15','m15','m16','m15','m16','m17','m17','m17','m18','m18','m18'];
+const DAY_NOTES=[
+'Set up the chapter foundation and build a one-page formula/error sheet.',
+'Complete the assigned examples; mark doubts for the next teacher interaction.',
+'Use active recall first, then solve timed questions without looking at notes.',
+'Revise yesterday’s errors before moving to the next subtopic.',
+'Finish the core theory and make a compact formula/reaction map.',
+'Do a short mixed drill and record accuracy honestly.',
+'Start the new chapter with NCERT/teacher notes, then move to PYQs.',
+'Complete the assigned PYQ set; tag every wrong or guessed question.',
+'Practise under a time limit and review every incorrect solution.',
+'Mock day: simulate the paper, then log subject-wise performance.',
+'Prioritise the weakest subtopic found in the last practice set.',
+'Finish the chapter target and update the PYQ ledger.',
+'Recall formulas/reactions from memory before opening notes.',
+'Do a mixed chapter test and review the error pattern.',
+'Complete the assigned PYQs in two focused blocks.',
+'Revise difficult questions and retry without seeing the solution.',
+'Use the day for consolidation; do not collect new resources.',
+'Start the next phase with a clear list of unfinished topics.',
+'Focus on concept clarity, then solve recent PYQs.',
+'Write a short error log: concept, calculation, or reading mistake.',
+'Complete the chapter checklist and revise standard results.',
+'Mock day: analyse time allocation and avoid repeating errors.',
+'Use spaced revision for the previous two days’ topics.',
+'Practise a mixed set across Physics, Chemistry and Maths.',
+'Finish the remaining PYQs and mark low-confidence concepts.',
+'Complete a timed mini-test and update your progress.',
+'Pre-board priority: use the subject-specific MCQ and assertion-reason set.',
+'Keep JEE practice light but consistent; review the error notebook.',
+'Mock day: record marks and decide the next week’s priority.',
+'Focus on the next pre-board subject while maintaining a short JEE drill.',
+'Review mock mistakes and re-solve the questions you missed.',
+'Practical/viva priority; keep revision short and high-yield.',
+'Rapid sweep of reactions, exceptions and formula sheets.',
+'Final mock / practical balance: protect recovery and review only errors.',
+'No new topics: re-solve your highest-value marked questions.',
+'Formula lock: Physics, Maths and Physical Chemistry quick recall.',
+'Final light revision, admit-card check and early rest.'
+];
+function dateAt(i){const d=new Date(2026,11,16+i);return d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}
+function dayTasks(i){
+ const id=DAY_MILESTONES[i],m=PHASES.flatMap(p=>p.milestones).find(x=>x.id===id);
+ const base=(m?.subtasks||['Revise the assigned topic','Solve a timed PYQ set','Update the error notebook']).map((t,j)=>({id:'d'+i+'t'+j,title:t,slot:j===0?'Concept / notes':j===1?'Practice / PYQs':'Recall / error log'}));
+ base.push({id:'d'+i+'review',title:'10-minute active recall + update wrong/skipped questions in the Arihant ledger',slot:'Daily close-out'});
+ return base;
+}
+function renderDays(){
+ const list=document.getElementById('day-list');let doneDays=0;
+ const days=Array.from({length:37},(_,i)=>({i,date:dateAt(i),id:DAY_MILESTONES[i]}));
+ doneDays=days.filter(d=>dayTasks(d.i).every(t=>state.dayChecks?.[t.id])).length;
+ document.getElementById('day-progress').textContent=doneDays+' / 37 days';
+ list.innerHTML=days.map(d=>{const tasks=dayTasks(d.i),done=tasks.every(t=>state.dayChecks?.[t.id]);return '<button type="button" class="daypick '+(done?'done':'')+'" data-day="'+d.i+'"><b>Day '+(d.i+1)+' · '+d.date+'</b><small>'+tasks.filter(t=>state.dayChecks?.[t.id]).length+'/'+tasks.length+' tasks done</small></button>'}).join('');
+ const selected=Math.min(Number(state.selectedDay||0),36);openDay(selected);
+}
+function openDay(i){
+ state.selectedDay=i;const m=PHASES.flatMap(p=>p.milestones).find(x=>x.id===DAY_MILESTONES[i]),tasks=dayTasks(i);
+ document.getElementById('day-detail').innerHTML='<div class="eyebrow">Day '+(i+1)+' · '+dateAt(i)+'</div><h3>'+esc(m?.title||'Focused revision day')+'</h3><p>'+esc(m?.desc||DAY_NOTES[i])+'</p><p><b>Suggested focus:</b> '+esc(DAY_NOTES[i])+'</p><p><b>Source:</b> '+esc(m?.source||'Personal notes + Arihant PYQs')+' · <b>Study slot:</b> '+esc(m?.slot||'Adjust to school timetable')+'</p>'+tasks.map(t=>'<label class="daytask"><input type="checkbox" data-daytask="'+t.id+'" '+(state.dayChecks?.[t.id]?'checked':'')+'><span><b>'+esc(t.title)+'</b><small>'+esc(t.slot)+'</small></span></label>').join('')+'<button type="button" class="reset" id="day-clear" style="margin-top:8px">Clear this day</button>';
+ document.querySelectorAll('.daypick').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===i));
+}
+const CHAPTERS=[
+['Physics','11',['Physical World','Units and Measurements','Motion in a Straight Line','Motion in a Plane','Laws of Motion','Work, Energy and Power','System of Particles and Rotational Motion','Gravitation','Mechanical Properties of Solids','Mechanical Properties of Fluids','Thermal Properties of Matter','Thermodynamics','Kinetic Theory','Oscillations','Waves']],
+['Physics','12',['Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics and Optical Instruments','Wave Optics','Dual Nature of Radiation and Matter','Atoms','Nuclei','Semiconductor Electronics']],
+['Chemistry','11',['Some Basic Concepts of Chemistry','Structure of Atom','Classification of Elements and Periodicity','Chemical Bonding and Molecular Structure','Chemical Thermodynamics','Equilibrium','Redox Reactions','Organic Chemistry: Basic Principles and Techniques','Hydrocarbons','The s-Block Elements','The p-Block Elements','Environmental Chemistry','States of Matter','Hydrogen']],
+['Chemistry','12',['Solutions','Electrochemistry','Chemical Kinetics','The d- and f-Block Elements','Coordination Compounds','Haloalkanes and Haloarenes','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules']],
+['Mathematics','11',['Sets','Relations and Functions','Trigonometric Functions','Complex Numbers and Quadratic Equations','Linear Inequalities','Permutations and Combinations','Binomial Theorem','Sequences and Series','Straight Lines','Conic Sections','Introduction to Three-Dimensional Geometry','Limits and Derivatives','Statistics','Probability']],
+['Mathematics','12',['Relations and Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity and Differentiability','Application of Derivatives','Integrals','Application of Integrals','Differential Equations','Vector Algebra','Three-Dimensional Geometry','Linear Programming','Probability']]
+].flatMap(([subject,cls,names])=>names.map(name=>({id:subject.toLowerCase()+'-'+cls+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),subject,cls,name})));
+const EXAMS=['Main','Advanced'];
+function chapterRecord(id,exam){state.pyq??={};state.pyq[id]??={};state.pyq[id][exam]??={total:'',attempted:'',wrong:'',skipped:''};return state.pyq[id][exam]}
+function pyqExamStats(r){const total=Number(r.total)||0,attempted=Number(r.attempted)||0,wrong=Number(r.wrong)||0,skipped=Number(r.skipped)||0,correct=Math.max(0,attempted-wrong);return{total,attempted,wrong,skipped,correct,pending:Math.max(0,total-attempted),accuracy:attempted?correct/attempted*100:0,valid:wrong<=attempted&&attempted+skipped<=total}}
+function renderPyq(){
+ const subject=document.getElementById('pyq-subject').value,cls=document.getElementById('pyq-class').value,q=document.getElementById('pyq-search').value.toLowerCase();
+ const filtered=CHAPTERS.filter(c=>(subject==='All'||c.subject===subject)&&(cls==='All'||c.cls===cls)&&c.name.toLowerCase().includes(q));
+ document.getElementById('pyq-list').innerHTML=filtered.map(c=>'<details class="pyqchapter"><summary><span>'+esc(c.subject)+' · Class '+c.cls+' — '+esc(c.name)+'</span><small>'+['Main','Advanced'].map(ex=>{const st=pyqExamStats(chapterRecord(c.id,ex));return ex[0]+': '+st.attempted+'/'+st.total}).join(' · ')+'</small></summary><div class="pyqexamgrid">'+EXAMS.map(ex=>{const r=chapterRecord(c.id,ex),st=pyqExamStats(r);return '<div class="pyqexam"><h4>JEE '+ex+'</h4><div class="pyqfields">'+[['total','Book total'],['attempted','Attempted'],['wrong','Wrong'],['skipped','Skipped']].map(([k,label])=>'<label>'+label+'<input type="number" min="0" step="1" data-pyq="'+c.id+'" data-exam="'+ex+'" data-field="'+k+'" value="'+esc(r[k])+'" placeholder="0"></label>').join('')+'</div><div class="pyqstats">Correct: '+st.correct+' · Pending: '+st.pending+' · Accuracy: '+st.accuracy.toFixed(1)+'% '+(st.valid?'':' · <b style="color:#ff9eae">Check counts</b>')+'</div></div>'}).join('')+'</div></details>').join('')||'<p class="sub">No chapters match this search.</p>';
+ updatePrepometer();
+}
+function allPyqStats(){
+ let total=0,attempted=0,wrong=0,skipped=0,correct=0,pending=0,valid=true;
+ CHAPTERS.forEach(c=>EXAMS.forEach(ex=>{const st=pyqExamStats(chapterRecord(c.id,ex));total+=st.total;attempted+=st.attempted;wrong+=st.wrong;skipped+=st.skipped;correct+=st.correct;pending+=st.pending;valid=valid&&st.valid}));
+ return{total,attempted,wrong,skipped,correct,pending,valid,coverage:total?attempted/total*100:0,accuracy:attempted?correct/attempted*100:0};
+}
+function renderPyqSummary(){
+ const st=allPyqStats();document.getElementById('pyq-summary').innerHTML=[['Book questions entered',st.total],['Attempted',st.attempted],['Wrong',st.wrong],['Skipped',st.skipped],['Correct',st.correct],['Pending',st.pending],['Accuracy',st.accuracy.toFixed(1)+'%'],['Chapter rows',CHAPTERS.length+' × Main/Adv']].map(([a,b])=>'<div class="metric"><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ document.getElementById('pyq-progress').textContent=(st.total?Math.round(st.attempted/st.total*100):0)+'% attempted';
+}
+const MTG_DEFAULT=Array.from({length:10},(_,i)=>({name:'MTG Full Mock '+(i+1),date:'',subjects:{Physics:{total:25,correct:'',wrong:'',skipped:''},Chemistry:{total:25,correct:'',wrong:'',skipped:''},Mathematics:{total:25,correct:'',wrong:'',skipped:''}}}));
+function mtgRecord(){if(!Array.isArray(state.mtg)||state.mtg.length!==10)state.mtg=MTG_DEFAULT.map(x=>JSON.parse(JSON.stringify(x)));return state.mtg}
+function mtgStats(test){let totalQ=0,correct=0,wrong=0,skipped=0,score=0,entered=0;Object.values(test.subjects).forEach(v=>{const t=Number(v.total)||0,c=Number(v.correct)||0,w=Number(v.wrong)||0,s=Number(v.skipped)||0;totalQ+=t;correct+=c;wrong+=w;skipped+=s;if(v.correct!==''||v.wrong!==''||v.skipped!=='')entered++;score+=4*c-w});return{totalQ,correct,wrong,skipped,score,entered,attempted:correct+wrong,accuracy:correct+wrong?correct/(correct+wrong)*100:0}}
+function renderMtg(){
+ const tests=mtgRecord();let logged=0,scoreSum=0,high=0,correct=0,wrong=0,skipped=0;
+ document.getElementById('mtg-list').innerHTML=tests.map((t,i)=>{const st=mtgStats(t);if(st.entered===3){logged++;scoreSum+=st.score;high=Math.max(high,st.score)}correct+=st.correct;wrong+=st.wrong;skipped+=st.skipped;return '<article class="testrow"><div class="testhead"><b>'+esc(t.name)+'</b><span class="phasecount">Score: '+(st.entered===3?st.score:'—')+' / '+st.totalQ*4+'</span></div><div class="testfields">'+['Physics','Chemistry','Mathematics'].map(sub=>{const v=t.subjects[sub];return '<div style="grid-column:span 4;color:var(--cyan);font-size:11px;font-weight:700;margin-top:6px">'+sub+'</div>'+[['total','Questions'],['correct','Correct'],['wrong','Wrong'],['skipped','Skipped']].map(([k,label])=>'<label>'+label+'<input type="number" min="0" step="1" data-test="'+i+'" data-sub="'+sub+'" data-field="'+k+'" value="'+esc(v[k])+'"></label>').join('')}).join('')+'</div><div class="testanalysis">Attempted <b>'+(st.correct+st.wrong)+'</b> · Correct <b>'+st.correct+'</b> · Wrong <b>'+st.wrong+'</b> · Skipped <b>'+st.skipped+'</b> · Accuracy <b>'+st.accuracy.toFixed(1)+'%</b></div></article>'}).join('');
+ document.getElementById('mtg-summary').innerHTML=[['Tests fully logged',logged+'/10'],['Total correct',correct],['Total wrong',wrong],['Total skipped',skipped]].map(([a,b])=>'<div class="metric"><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ document.getElementById('mtg-progress').textContent=logged+' / 10 tests analysed';updatePrepometer();
+}
+function fullAnalysis(){
+ const tests=mtgRecord().map((t,i)=>({name:t.name,...mtgStats(t)})).filter(t=>t.entered>0);
+ const total=tests.reduce((a,t)=>a+t.score,0),c=tests.reduce((a,t)=>a+t.correct,0),w=tests.reduce((a,t)=>a+t.wrong,0),sk=tests.reduce((a,t)=>a+t.skipped,0);
+ const weak=Object.entries({Physics:0,Chemistry:0,Mathematics:0}).map(([sub])=>({sub,wrong:mtgRecord().reduce((a,t)=>a+(Number(t.subjects[sub].wrong)||0),0),correct:mtgRecord().reduce((a,t)=>a+(Number(t.subjects[sub].correct)||0),0)})).sort((a,b)=>a.correct/(a.correct+a.wrong||1)-b.correct/(b.correct+b.wrong||1));
+ const box=document.getElementById('mtg-analysis');box.innerHTML='<div class="prepometer"><div><div class="eyebrow">Full test analysis · '+tests.length+' tests with entries</div><h3>Shakti, your test review</h3><p>Aggregate Main-style score: <b>'+total+'</b> · Correct '+c+' · Wrong '+w+' · Skipped '+sk+'. Weakest accuracy signal: <b>'+weak[0].sub+'</b>. Prioritise its error log, then compare the next mock.</p></div><div class="gauge"><strong>'+Math.round(c/(c+w||1)*100)+'</strong><span>accuracy %</span></div></div>';
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function updatePrepometer(){
+ const p=allPyqStats(),tests=mtgRecord(),logged=tests.filter(t=>mtgStats(t).entered===3),accuracy=logged.length?logged.reduce((a,t)=>a+mtgStats(t).accuracy,0)/logged.length:0;
+ const coverage=p.total?p.attempted/p.total:0,pyqAcc=p.attempted?p.accuracy/100:0,mockCompletion=logged.length/10;
+ const score=Math.round((coverage*35)+(pyqAcc*25)+(accuracy/100*25)+(mockCompletion*15));
+ document.getElementById('prep-score').textContent=score;
+ document.getElementById('prep-title').textContent=score>=80?'Strong preparation momentum':score>=55?'Building consistency':'Build the base, one chapter at a time';
+ document.getElementById('prep-copy').textContent='Index = PYQ coverage 35% + PYQ accuracy 25% + logged mock accuracy 25% + 10-test completion 15%. Current: '+Math.round(coverage*100)+'% PYQ attempted, '+accuracy.toFixed(1)+'% mock accuracy, '+logged.length+'/10 tests fully logged. This is a tracking indicator, not an exam-score prediction.';
+}
+document.getElementById('day-list').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b)openDay(Number(b.dataset.day))});
+document.getElementById('day-detail').addEventListener('change',e=>{const x=e.target.closest('[data-daytask]');if(!x)return;state.dayChecks??={};state.dayChecks[x.dataset.daytask]=x.checked;save();renderDays()});
+document.getElementById('day-detail').addEventListener('click',e=>{if(e.target.id==='day-clear'){const i=Number(state.selectedDay||0);dayTasks(i).forEach(t=>delete state.dayChecks?.[t.id]);save();renderDays()}});
+document.getElementById('mtg-list').addEventListener('change',e=>{const x=e.target.closest('[data-test]');if(!x)return;const v=x.value.trim(),t=mtgRecord()[Number(x.dataset.test)].subjects[x.dataset.sub];if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<0)){x.value='';return}t[x.dataset.field]=v===''?'':Number(v);renderMtg();save()});
+document.getElementById('pyq-list').addEventListener('change',e=>{const x=e.target.closest('[data-pyq]');if(!x)return;const v=x.value.trim();if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<0)){x.value='';return}chapterRecord(x.dataset.pyq,x.dataset.exam)[x.dataset.field]=v===''?'':Number(v);save();renderPyqSummary();renderPyq()});
+['pyq-search','pyq-subject','pyq-class'].forEach(id=>document.getElementById(id).addEventListener(id==='pyq-search'?'input':'change',renderPyq));
+document.getElementById('mtg').insertAdjacentHTML('beforeend','<div id="mtg-analysis"></div><button type="button" class="reset" id="full-analysis" style="margin-top:12px">Generate one-click full analysis</button>');
+document.getElementById('full-analysis').addEventListener('click',fullAnalysis);
+const baseShow=show;
+show=function(view){baseShow(view);['days','mtg','pyq'].forEach(id=>document.getElementById(id).classList.toggle('hidden',view!==id));if(view==='days')renderDays();if(view==='mtg')renderMtg();if(view==='pyq'){renderPyqSummary();renderPyq()}};
+renderDays();renderMtg();renderPyqSummary();renderPyq();updatePrepometer();
+
 </script></body></html>
