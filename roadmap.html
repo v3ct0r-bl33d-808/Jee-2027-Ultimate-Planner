@@ -213,7 +213,7 @@ document.getElementById('pyq-list').addEventListener('change',e=>{const x=e.targ
 document.getElementById('mtg').insertAdjacentHTML('beforeend','<div id="mtg-analysis"></div><button type="button" class="reset" id="full-analysis" style="margin-top:12px">Generate one-click full analysis</button>');
 document.getElementById('full-analysis').addEventListener('click',fullAnalysis);
 const baseShow=show;
-show=function(view){baseShow(view);['days','mtg','pyq'].forEach(id=>document.getElementById(id).classList.toggle('hidden',view!==id));if(view==='days')renderDays();if(view==='mtg')renderMtg();if(view==='pyq'){renderPyqSummary();renderPyq()}};
+show=function(view){baseShow(view);const extra=['days','mtg','pyq'].includes(view);if(extra){['roadmap','routine','mocks'].forEach(id=>document.getElementById(id).classList.add('hidden'))}['days','mtg','pyq'].forEach(id=>document.getElementById(id).classList.toggle('hidden',view!==id));if(view==='days')renderDays();if(view==='mtg')renderMtg();if(view==='pyq'){renderPyqSummary();renderPyq()}};
 renderDays();renderMtg();renderPyqSummary();renderPyq();updatePrepometer();
 
 </script></body></html>
