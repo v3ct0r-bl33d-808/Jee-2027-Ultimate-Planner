@@ -66,6 +66,8 @@ for (const id of ["view-syllabus", "view-tests", "view-analytics", "view-predict
   assert.ok(home.includes(`id="${id}"`), `Existing dashboard view was removed: ${id}`);
 }
 assert.doesNotMatch(home, /NTA routinely tests|NTA regularly tests|flawless 99\+|GUARANTEED MICRO-TOPICS|NTA BOUNDARY SAFETY NET GUIDELINE/i);
+assert.doesNotMatch(home, /legacy|LEGACY GROUP [A-D]/i, "Old chapter highlights should use student-friendly practice labels");
+for (const label of ["Chapter Highlights", "Detailed Practice", "Quick-Revision Topics", "Additional Practice", "Independent Practice"]) assert.ok(home.includes(label), `Missing friendly chapter label: ${label}`);
 assert.ok(readme.includes("## Setup and local run"), "README setup instructions missing");
 assert.ok(readme.includes("## Sources"), "README sources section missing");
 
