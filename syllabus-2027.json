@@ -1,0 +1,1148 @@
+{
+  "exam": "JEE Main 2027 Paper 1 (B.E./B.Tech.)",
+  "source": {
+    "title": "Official NTA JEE Main 2027 Syllabus",
+    "url": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+    "pdf": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "checked": "2026-12-26"
+  },
+  "trendSource": {
+    "title": "TestGuru chapter-wise count of 9 April 2026 shifts",
+    "url": "https://testguru.co/jee-main/chapter-wise-weightage/",
+    "scope": "Nine April 2026 Session 2 shifts; third-party tagging; trend estimate only."
+  },
+  "trendCaveat": "NTA does not publish chapter-wise weightage. These are historical sample averages, not predictions or guarantees. The trend sample is a nine-shift April 2026 subset and can vary by shift.",
+  "units": [
+    {
+      "id": "M01",
+      "subject": "Mathematics",
+      "title": "Sets, Relations and Functions",
+      "official": true,
+      "topics": [
+        "Sets and their representation; union, intersection and complement with algebraic properties",
+        "Power set; types of relations and equivalence relations",
+        "Functions: one-one, into and onto; composition of functions"
+      ],
+      "trendAvg": 1.7,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "M02",
+      "subject": "Mathematics",
+      "title": "Complex Numbers and Quadratic Equations",
+      "official": true,
+      "topics": [
+        "Complex numbers as ordered pairs; a + ib form and Argand diagram",
+        "Algebra of complex numbers; modulus and argument",
+        "Quadratic equations over real and complex systems; solutions and nature of roots",
+        "Relations between roots and coefficients; form an equation from given roots"
+      ],
+      "trendAvg": 2.2,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "M03",
+      "subject": "Mathematics",
+      "title": "Matrices and Determinants",
+      "official": true,
+      "topics": [
+        "Types of matrices and algebra of matrices",
+        "Determinants and matrices of order 2 and 3; evaluation and properties needed for the prescribed operations",
+        "Area of a triangle using determinants",
+        "Adjoint and inverse of a square matrix",
+        "Consistency and solution of simultaneous linear equations in two or three variables using matrices"
+      ],
+      "trendAvg": 1.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "M04",
+      "subject": "Mathematics",
+      "title": "Permutations and Combinations",
+      "official": true,
+      "topics": [
+        "Fundamental principle of counting",
+        "Permutations and meaning of P(n,r)",
+        "Combinations and meaning of C(n,r)",
+        "Simple applications of permutations and combinations"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 5,
+      "prereq": [
+        "M01"
+      ]
+    },
+    {
+      "id": "M05",
+      "subject": "Mathematics",
+      "title": "Binomial Theorem and Simple Applications",
+      "official": true,
+      "topics": [
+        "Binomial theorem for a positive integral index",
+        "General term and middle term",
+        "Simple applications of binomial expansion"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": [
+        "M02"
+      ]
+    },
+    {
+      "id": "M06",
+      "subject": "Mathematics",
+      "title": "Sequence and Series",
+      "official": true,
+      "topics": [
+        "Arithmetic progressions and their standard results",
+        "Geometric progressions and their standard results",
+        "Insertion of arithmetic and geometric means between two numbers",
+        "Relationship between A.M. and G.M."
+      ],
+      "trendAvg": 1.8,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "M07",
+      "subject": "Mathematics",
+      "title": "Limit, Continuity and Differentiability",
+      "official": true,
+      "topics": [
+        "Real-valued functions and algebra of functions",
+        "Polynomial, rational, trigonometric, logarithmic and exponential functions; inverse functions and simple graphs",
+        "Limits, continuity and differentiability",
+        "Sum, difference, product and quotient rules; derivatives of trigonometric, inverse-trigonometric, logarithmic and exponential functions",
+        "Composite and implicit differentiation; derivatives up to second order",
+        "Applications: rate of change, increasing/decreasing functions, maxima and minima of one-variable functions"
+      ],
+      "trendAvg": 2,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 10,
+      "prereq": [
+        "M01"
+      ]
+    },
+    {
+      "id": "M08",
+      "subject": "Mathematics",
+      "title": "Integral Calculus",
+      "official": true,
+      "topics": [
+        "Integral as an anti-derivative; fundamental algebraic, trigonometric, exponential and logarithmic integrals",
+        "Integration by substitution, parts and partial fractions",
+        "Integration using trigonometric identities",
+        "Fundamental theorem of calculus and properties of definite integrals",
+        "Evaluation of definite integrals",
+        "Areas of regions bounded by simple curves in standard forms"
+      ],
+      "trendAvg": 2.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 10,
+      "prereq": [
+        "M07"
+      ]
+    },
+    {
+      "id": "M09",
+      "subject": "Mathematics",
+      "title": "Differential Equations",
+      "official": true,
+      "topics": [
+        "Ordinary differential equations; order and degree",
+        "Solution by separation of variables",
+        "Homogeneous differential equations",
+        "Linear differential equations of the prescribed first-order form"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": [
+        "M07"
+      ]
+    },
+    {
+      "id": "M10",
+      "subject": "Mathematics",
+      "title": "Coordinate Geometry",
+      "official": true,
+      "topics": [
+        "Cartesian coordinates, distance formula, section formula, locus and its equation",
+        "Slope of a line; parallel and perpendicular lines; intercepts on coordinate axes",
+        "Straight lines: forms of equations, intersection, angles, concurrence, distance of a point from a line",
+        "Centroid, orthocentre and circumcentre of a triangle",
+        "Circle: standard and general equations, centre/radius, diameter endpoints, line-circle intersections",
+        "Conic sections: standard forms of parabola, ellipse and hyperbola"
+      ],
+      "trendAvg": 3.7,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 12,
+      "prereq": [
+        "M02"
+      ]
+    },
+    {
+      "id": "M11",
+      "subject": "Mathematics",
+      "title": "Three Dimensional Geometry",
+      "official": true,
+      "topics": [
+        "Coordinates of a point in space; distance and section formula",
+        "Direction ratios and direction cosines",
+        "Angle between two intersecting lines",
+        "Equation of a line in space",
+        "Skew lines and shortest distance between them with its equation"
+      ],
+      "trendAvg": 1.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 7,
+      "prereq": [
+        "M10",
+        "M12"
+      ]
+    },
+    {
+      "id": "M12",
+      "subject": "Mathematics",
+      "title": "Vector Algebra",
+      "official": true,
+      "topics": [
+        "Vectors and scalars; addition of vectors",
+        "Components of a vector in two and three dimensions",
+        "Scalar product and its applications",
+        "Vector product and its applications"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "M13",
+      "subject": "Mathematics",
+      "title": "Statistics and Probability",
+      "official": true,
+      "topics": [
+        "Measures of dispersion",
+        "Mean, median and mode for grouped and ungrouped data",
+        "Standard deviation, variance and mean deviation for grouped and ungrouped data",
+        "Probability of an event; addition and multiplication theorems",
+        "Bayes' theorem",
+        "Probability distribution of a random variable"
+      ],
+      "trendAvg": 2.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 7,
+      "prereq": []
+    },
+    {
+      "id": "M14",
+      "subject": "Mathematics",
+      "title": "Trigonometry",
+      "official": true,
+      "topics": [
+        "Trigonometric identities and trigonometric functions",
+        "Inverse trigonometric functions and their properties"
+      ],
+      "trendAvg": 1.3,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "P01",
+      "subject": "Physics",
+      "title": "Units and Measurements",
+      "official": true,
+      "topics": [
+        "Systems of units; SI units; fundamental and derived units",
+        "Least count and significant figures",
+        "Errors in measurements",
+        "Dimensions of physical quantities; dimensional analysis and applications"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "P02",
+      "subject": "Physics",
+      "title": "Kinematics",
+      "official": true,
+      "topics": [
+        "Frame of reference; motion in a straight line; speed and velocity",
+        "Uniform and non-uniform motion; average speed and instantaneous velocity",
+        "Uniformly accelerated motion and its equations",
+        "Position-time and velocity-time graphs",
+        "Relative velocity; motion in a plane and projectile motion",
+        "Uniform circular motion"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "P03",
+      "subject": "Physics",
+      "title": "Laws of Motion",
+      "official": true,
+      "topics": [
+        "Force, inertia and Newton's first, second and third laws",
+        "Momentum, impulse and conservation of linear momentum with applications",
+        "Equilibrium of concurrent forces",
+        "Static and kinetic friction; laws of friction and rolling friction",
+        "Dynamics of uniform circular motion; centripetal force, level and banked roads"
+      ],
+      "trendAvg": 1.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": [
+        "P02"
+      ]
+    },
+    {
+      "id": "P04",
+      "subject": "Physics",
+      "title": "Work, Energy and Power",
+      "official": true,
+      "topics": [
+        "Work done by constant and variable forces",
+        "Kinetic and potential energy; work-energy theorem and power",
+        "Potential energy of a spring; conservation of mechanical energy",
+        "Conservative and non-conservative forces",
+        "Motion in a vertical circle",
+        "Elastic and inelastic collisions in one and two dimensions"
+      ],
+      "trendAvg": 0.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "P05",
+      "subject": "Physics",
+      "title": "Rotational Motion",
+      "official": true,
+      "topics": [
+        "Centre of mass of two-particle systems and rigid bodies",
+        "Torque, moment of force and angular momentum; conservation and applications",
+        "Moment of inertia and radius of gyration",
+        "Moments of inertia of simple geometrical objects",
+        "Parallel and perpendicular axes theorems and applications",
+        "Equilibrium of rigid bodies; rigid-body rotation and equations of rotational motion",
+        "Comparison of linear and rotational motions"
+      ],
+      "trendAvg": 0.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 9,
+      "prereq": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "id": "P06",
+      "subject": "Physics",
+      "title": "Gravitation",
+      "official": true,
+      "topics": [
+        "Universal law of gravitation",
+        "Acceleration due to gravity and variation with altitude and depth",
+        "Kepler's laws of planetary motion",
+        "Gravitational potential energy and gravitational potential",
+        "Escape velocity",
+        "Satellites: orbital velocity, time period and energy"
+      ],
+      "trendAvg": 0.6,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": [
+        "P04"
+      ]
+    },
+    {
+      "id": "P07",
+      "subject": "Physics",
+      "title": "Properties of Solids and Liquids",
+      "official": true,
+      "topics": [
+        "Elastic behaviour, stress-strain relationship, Hooke's law and elastic moduli",
+        "Fluid pressure, Pascal's law and applications; gravity's effect on pressure",
+        "Viscosity, Stokes' law, terminal velocity, streamline/turbulent flow and critical velocity",
+        "Bernoulli's principle and applications",
+        "Surface energy and tension, angle of contact, excess pressure, drops, bubbles and capillary rise",
+        "Heat, temperature, thermal expansion, specific heat, calorimetry, change of state and latent heat",
+        "Heat transfer by conduction, convection and radiation"
+      ],
+      "trendAvg": 2.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 9,
+      "prereq": []
+    },
+    {
+      "id": "P08",
+      "subject": "Physics",
+      "title": "Thermodynamics",
+      "official": true,
+      "topics": [
+        "Thermal equilibrium, temperature and zeroth law",
+        "Heat, work and internal energy",
+        "First law of thermodynamics",
+        "Isothermal and adiabatic processes",
+        "Second law; reversible and irreversible processes"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": [
+        "P07"
+      ]
+    },
+    {
+      "id": "P09",
+      "subject": "Physics",
+      "title": "Kinetic Theory of Gases",
+      "official": true,
+      "topics": [
+        "Equation of state of a perfect gas",
+        "Work done on compressing a gas",
+        "Assumptions of kinetic theory; pressure and kinetic interpretation of temperature",
+        "RMS speed of gas molecules",
+        "Degrees of freedom and equipartition of energy; specific heat capacities",
+        "Mean free path and Avogadro's number"
+      ],
+      "trendAvg": 0.7,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": [
+        "P08"
+      ]
+    },
+    {
+      "id": "P10",
+      "subject": "Physics",
+      "title": "Oscillations and Waves",
+      "official": true,
+      "topics": [
+        "Periodic motion; time period, frequency and displacement as a function of time",
+        "Simple harmonic motion and its equation; phase",
+        "Spring oscillations: restoring force and force constant",
+        "Energy in SHM; kinetic and potential energy",
+        "Simple pendulum and derivation of its time period",
+        "Longitudinal and transverse waves; speed and progressive-wave displacement relation",
+        "Superposition and reflection; standing waves in strings and organ pipes",
+        "Fundamental mode, harmonics and beats"
+      ],
+      "trendAvg": 1.2,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 7,
+      "prereq": []
+    },
+    {
+      "id": "P11",
+      "subject": "Physics",
+      "title": "Electrostatics",
+      "official": true,
+      "topics": [
+        "Conservation of charge, Coulomb's law and superposition for point/multiple charges",
+        "Continuous charge distribution",
+        "Electric field, field lines and electric dipole; dipole field and torque",
+        "Electric flux and Gauss's law applications: wire, infinite sheet and thin spherical shell",
+        "Electric potential due to point charge, dipole and charge systems; potential difference",
+        "Equipotential surfaces and electrostatic potential energy",
+        "Conductors, insulators, dielectrics and electric polarization",
+        "Capacitance; series/parallel capacitors and parallel-plate capacitor with/without dielectric",
+        "Energy stored in a capacitor"
+      ],
+      "trendAvg": 1.7,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 9,
+      "prereq": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P12",
+      "subject": "Physics",
+      "title": "Current Electricity",
+      "official": true,
+      "topics": [
+        "Electric current, drift velocity and mobility",
+        "Ohm's law; resistance, I-V characteristics of ohmic/non-ohmic conductors",
+        "Electrical energy, power, resistivity and conductivity",
+        "Series/parallel resistors and temperature dependence of resistance",
+        "Internal resistance, potential difference and emf of a cell",
+        "Cells in series and parallel",
+        "Kirchhoff's laws and applications",
+        "Wheatstone bridge and metre bridge"
+      ],
+      "trendAvg": 1.2,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 7,
+      "prereq": [
+        "P11"
+      ]
+    },
+    {
+      "id": "P13",
+      "subject": "Physics",
+      "title": "Magnetic Effects of Current and Magnetism",
+      "official": true,
+      "topics": [
+        "Biot-Savart law and circular-loop application; Ampere's law and straight-wire/solenoid applications",
+        "Force on moving charges and current-carrying conductors in magnetic fields",
+        "Force between parallel current-carrying conductors and definition of ampere",
+        "Torque on a current loop; moving-coil galvanometer, sensitivity and conversion to ammeter/voltmeter",
+        "Current loop as magnetic dipole; bar magnet as equivalent solenoid",
+        "Magnetic field of a bar magnet along axis and perpendicular axis; torque on dipole",
+        "Dia-, para- and ferromagnetic substances and temperature effects"
+      ],
+      "trendAvg": 1.6,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 8,
+      "prereq": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "P14",
+      "subject": "Physics",
+      "title": "Electromagnetic Induction and Alternating Currents",
+      "official": true,
+      "topics": [
+        "Faraday's law, induced emf and current; Lenz's law and eddy currents",
+        "Self and mutual inductance",
+        "AC peak and RMS current/voltage",
+        "Reactance, impedance and series LCR circuit",
+        "Resonance, power in AC circuits and wattless current",
+        "AC generator and transformer"
+      ],
+      "trendAvg": 1.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 7,
+      "prereq": [
+        "P13"
+      ]
+    },
+    {
+      "id": "P15",
+      "subject": "Physics",
+      "title": "Electromagnetic Waves",
+      "official": true,
+      "topics": [
+        "Displacement current",
+        "Electromagnetic waves and characteristics; transverse nature",
+        "Electromagnetic spectrum: radio, microwave, infrared, visible, ultraviolet, X-rays and gamma rays",
+        "Applications of electromagnetic waves"
+      ],
+      "trendAvg": 0.8,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 3,
+      "prereq": [
+        "P11"
+      ]
+    },
+    {
+      "id": "P16",
+      "subject": "Physics",
+      "title": "Optics",
+      "official": true,
+      "topics": [
+        "Reflection, spherical mirrors and mirror formula",
+        "Refraction at plane and spherical surfaces; thin-lens and lens-maker formulae",
+        "Total internal reflection and applications; magnification, lens power and combinations",
+        "Prism refraction",
+        "Microscope and astronomical telescopes (reflecting and refracting); magnifying power",
+        "Wavefront and Huygens' principle; reflection/refraction using Huygens' principle",
+        "Interference, YDSE, fringe width, coherent sources and sustained interference",
+        "Single-slit diffraction and central maximum width",
+        "Polarization, plane-polarized light, Brewster's law and Polaroid applications"
+      ],
+      "trendAvg": 3.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 10,
+      "prereq": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P17",
+      "subject": "Physics",
+      "title": "Dual Nature of Matter and Radiation",
+      "official": true,
+      "topics": [
+        "Dual nature of radiation",
+        "Photoelectric effect; Hertz and Lenard observations",
+        "Einstein's photoelectric equation and particle nature of light",
+        "Matter waves and de Broglie relation"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P18",
+      "subject": "Physics",
+      "title": "Atoms and Nuclei",
+      "official": true,
+      "topics": [
+        "Alpha-particle scattering and Rutherford model",
+        "Bohr model, energy levels and hydrogen spectrum",
+        "Composition and size of nucleus; atomic masses and mass-energy relation",
+        "Mass defect and binding energy per nucleon; variation with mass number",
+        "Nuclear fission and fusion"
+      ],
+      "trendAvg": 1.2,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": [
+        "P17"
+      ]
+    },
+    {
+      "id": "P19",
+      "subject": "Physics",
+      "title": "Electronic Devices",
+      "official": true,
+      "topics": [
+        "Semiconductors and semiconductor diode",
+        "Diode I-V characteristics in forward and reverse bias; rectifier",
+        "I-V characteristics of LED, photodiode and solar cell",
+        "Zener diode and voltage regulator",
+        "Logic gates: OR, AND, NOT, NAND and NOR"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "P20",
+      "subject": "Physics",
+      "title": "Experimental Skills",
+      "official": true,
+      "topics": [
+        "Vernier calipers: internal/external diameter and vessel depth",
+        "Screw gauge: thickness/diameter of sheet or wire",
+        "Simple pendulum: energy dissipation graph of amplitude squared versus time",
+        "Metre scale: mass by principle of moments",
+        "Young's modulus of a metallic wire",
+        "Surface tension by capillary rise and detergent effect",
+        "Viscosity by terminal velocity of a spherical body",
+        "Speed of sound using a resonance tube",
+        "Specific heat capacity of solid/liquid by method of mixtures",
+        "Resistivity of a wire using metre bridge",
+        "Resistance of a wire using Ohm's law",
+        "Galvanometer resistance and figure of merit by half-deflection method",
+        "Focal length of convex mirror, concave mirror and convex lens by parallax method",
+        "Plot angle of deviation versus incidence for a triangular prism",
+        "Refractive index of glass slab using travelling microscope",
+        "p-n junction diode characteristic curves in forward/reverse bias",
+        "Zener diode characteristic curve and reverse breakdown voltage",
+        "Identify diode, LED, resistor and capacitor from a mixed collection"
+      ],
+      "trendAvg": 0.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "C01",
+      "subject": "Chemistry",
+      "title": "Some Basic Concepts in Chemistry",
+      "official": true,
+      "topics": [
+        "Matter, Dalton's atomic theory; atom, molecule, element and compound",
+        "Laws of chemical combination",
+        "Atomic/molecular masses and mole concept; molar mass",
+        "Percentage composition; empirical and molecular formulae",
+        "Chemical equations and stoichiometry"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "C02",
+      "subject": "Chemistry",
+      "title": "Atomic Structure",
+      "official": true,
+      "topics": [
+        "Electromagnetic radiation, photoelectric effect and hydrogen spectrum",
+        "Bohr model: postulates, energy and radii of orbits; limitations",
+        "Dual nature and de Broglie relationship; Heisenberg uncertainty principle",
+        "Elementary quantum mechanics and quantum-mechanical atomic model",
+        "Atomic orbitals and radial variation for 1s and 2s orbitals",
+        "Quantum numbers and significance; shapes of s, p and d orbitals",
+        "Electron spin and spin quantum number",
+        "Aufbau, Pauli and Hund rules; electronic configuration and extra stability"
+      ],
+      "trendAvg": 1.3,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "C03",
+      "subject": "Chemistry",
+      "title": "Chemical Bonding and Molecular Structure",
+      "official": true,
+      "topics": [
+        "Kossel-Lewis approach; ionic and covalent bond formation",
+        "Ionic bond formation, factors and lattice enthalpy calculation",
+        "Electronegativity, Fajan's rule and dipole moment",
+        "VSEPR theory and shapes of simple molecules",
+        "Valence bond theory; hybridisation involving s, p and d orbitals; resonance",
+        "Molecular orbital theory, LCAOs, bonding/antibonding orbitals and sigma/pi bonds",
+        "Molecular orbital configurations of homonuclear diatomic molecules; bond order, length and energy",
+        "Elementary metallic bonding and hydrogen bonding with applications"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 8,
+      "prereq": []
+    },
+    {
+      "id": "C04",
+      "subject": "Chemistry",
+      "title": "Chemical Thermodynamics",
+      "official": true,
+      "topics": [
+        "System, surroundings; extensive/intensive properties, state functions, entropy and processes",
+        "First law: work, heat, internal energy and enthalpy",
+        "Heat capacity, molar heat capacity and Hess's law",
+        "Enthalpies: bond dissociation, combustion, formation, atomisation, sublimation, phase transition, hydration, ionisation and solution",
+        "Second law and spontaneity; entropy of universe and Gibbs energy",
+        "Standard Gibbs energy change and equilibrium constant"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "C05",
+      "subject": "Chemistry",
+      "title": "Solutions",
+      "official": true,
+      "topics": [
+        "Concentration: molality, molarity, mole fraction and percentage by volume/mass",
+        "Vapour pressure and Raoult's law; ideal/non-ideal solutions and composition plots",
+        "Relative lowering of vapour pressure",
+        "Depression of freezing point, elevation of boiling point and osmotic pressure",
+        "Molecular mass determination by colligative properties",
+        "Abnormal molar mass and van't Hoff factor"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "C06",
+      "subject": "Chemistry",
+      "title": "Equilibrium",
+      "official": true,
+      "topics": [
+        "Dynamic equilibrium and physical equilibria: solid-liquid, liquid-gas, gas-gas and solid-gas",
+        "Henry's law and characteristics of physical equilibria",
+        "Chemical equilibrium law; Kp, Kc and significance",
+        "Role of ΔG and ΔG° in chemical equilibrium",
+        "Effects of concentration, pressure, temperature and catalyst; Le Chatelier principle",
+        "Weak/strong electrolytes; Arrhenius, Bronsted-Lowry and Lewis acid-base concepts",
+        "Acid-base equilibria including multistage ionisation; ionisation constants and water ionisation",
+        "pH scale, common-ion effect, salt hydrolysis and pH",
+        "Solubility of sparingly soluble salts, Ksp and buffer solutions"
+      ],
+      "trendAvg": 2.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 9,
+      "prereq": []
+    },
+    {
+      "id": "C07",
+      "subject": "Chemistry",
+      "title": "Redox Reactions and Electrochemistry",
+      "official": true,
+      "topics": [
+        "Electronic concepts of oxidation/reduction; oxidation number and balancing redox reactions",
+        "Electrolytic and metallic conduction; conductance in electrolytic solutions",
+        "Molar conductivity and variation with concentration; Kohlrausch's law and applications",
+        "Electrolytic and galvanic cells; electrode types and electrode potentials",
+        "Half-cell/cell reactions; emf and measurement",
+        "Nernst equation and applications; relation between cell potential and Gibbs energy",
+        "Dry cell, lead accumulator and fuel cells"
+      ],
+      "trendAvg": 1.1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 7,
+      "prereq": []
+    },
+    {
+      "id": "C08",
+      "subject": "Chemistry",
+      "title": "Chemical Kinetics",
+      "official": true,
+      "topics": [
+        "Rate of reaction and factors: concentration, temperature, pressure and catalyst",
+        "Elementary and complex reactions; order and molecularity",
+        "Rate law, rate constant and units",
+        "Differential and integral forms of zero- and first-order reactions; characteristics and half-lives",
+        "Temperature effect and Arrhenius theory; activation energy calculation",
+        "Collision theory of bimolecular gaseous reactions (no derivation)"
+      ],
+      "trendAvg": 1.3,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "C09",
+      "subject": "Chemistry",
+      "title": "Classification of Elements and Periodicity in Properties",
+      "official": true,
+      "topics": [
+        "Modern periodic law and present periodic table",
+        "s, p, d and f block elements",
+        "Periodic trends: atomic/ionic radii, ionisation enthalpy and electron-gain enthalpy",
+        "Valence, oxidation states and chemical reactivity"
+      ],
+      "trendAvg": 0.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "C10",
+      "subject": "Chemistry",
+      "title": "p-Block Elements",
+      "official": true,
+      "topics": [
+        "Groups 13 to 18: electronic configurations",
+        "General trends in physical and chemical properties across periods and down groups",
+        "Unique behaviour of the first element in each group"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": []
+    },
+    {
+      "id": "C11",
+      "subject": "Chemistry",
+      "title": "d- and f-Block Elements",
+      "official": true,
+      "topics": [
+        "Transition elements: introduction, electronic configuration, occurrence and characteristics",
+        "First-row transition trends: physical properties, ionisation enthalpy, oxidation states and atomic radii",
+        "Colour, catalytic behaviour, magnetic properties and complex formation",
+        "Interstitial compounds, alloy formation",
+        "Preparation, properties and uses of K2Cr2O7 and KMnO4",
+        "Lanthanoids: electronic configuration, oxidation states and lanthanoid contraction",
+        "Actinoids: electronic configuration and oxidation states"
+      ],
+      "trendAvg": 1.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "C12",
+      "subject": "Chemistry",
+      "title": "Coordination Compounds",
+      "official": true,
+      "topics": [
+        "Introduction and Werner's theory",
+        "Ligands, coordination number, denticity and chelation",
+        "IUPAC nomenclature of mononuclear coordination compounds",
+        "Isomerism",
+        "Valence-bond approach and basic crystal-field theory",
+        "Colour and magnetic properties",
+        "Importance in qualitative analysis, metal extraction and biological systems"
+      ],
+      "trendAvg": 1.6,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 6,
+      "prereq": []
+    },
+    {
+      "id": "C13",
+      "subject": "Chemistry",
+      "title": "Purification and Characterisation of Organic Compounds",
+      "official": true,
+      "topics": [
+        "Crystallisation, sublimation, distillation, differential extraction and chromatography: principles and applications",
+        "Qualitative detection of nitrogen, sulphur, phosphorus and halogens",
+        "Basic principles of quantitative estimation of carbon, hydrogen, nitrogen, halogens, sulphur and phosphorus",
+        "Empirical/molecular formula calculations and organic quantitative-analysis numericals"
+      ],
+      "trendAvg": 1,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "C14",
+      "subject": "Chemistry",
+      "title": "Some Basic Principles of Organic Chemistry",
+      "official": true,
+      "topics": [
+        "Tetravalency of carbon and shapes of simple molecules; s and p hybridisation",
+        "Classification by functional groups containing halogens, oxygen, nitrogen and sulphur; homologous series",
+        "Structural and stereoisomerism",
+        "Trivial and IUPAC nomenclature",
+        "Homolytic/heterolytic bond fission; free radicals, carbocations and carbanions",
+        "Stability of carbocations/free radicals; electrophiles and nucleophiles",
+        "Inductive, electromeric, resonance and hyperconjugation effects",
+        "Substitution, addition, elimination and rearrangement reactions"
+      ],
+      "trendAvg": 1.3,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 8,
+      "prereq": []
+    },
+    {
+      "id": "C15",
+      "subject": "Chemistry",
+      "title": "Hydrocarbons",
+      "official": true,
+      "topics": [
+        "Classification, isomerism, IUPAC nomenclature, preparation, properties and reactions",
+        "Alkanes: conformations of ethane (sawhorse/Newman) and halogenation mechanism",
+        "Alkenes: geometrical isomerism, electrophilic addition, hydrogen/halogen/water/hydrogen halides, peroxide effect, ozonolysis and polymerisation",
+        "Alkynes: acidic character and addition of hydrogen, halogens, water and hydrogen halides; polymerisation",
+        "Aromatic hydrocarbons: benzene structure/aromaticity, electrophilic substitution, halogenation and nitration",
+        "Friedel-Crafts alkylation/acylation and directive influence in monosubstituted benzene"
+      ],
+      "trendAvg": 1.4,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 7,
+      "prereq": []
+    },
+    {
+      "id": "C16",
+      "subject": "Chemistry",
+      "title": "Organic Compounds Containing Halogens",
+      "official": true,
+      "topics": [
+        "Preparation, properties and reactions of organic halogen compounds",
+        "Nature of the C-X bond",
+        "Mechanisms of substitution reactions",
+        "Uses and environmental effects of chloroform, iodoform, freons and DDT"
+      ],
+      "trendAvg": 0.8,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 4,
+      "prereq": [
+        "C14"
+      ]
+    },
+    {
+      "id": "C17",
+      "subject": "Chemistry",
+      "title": "Organic Compounds Containing Oxygen",
+      "official": true,
+      "topics": [
+        "General methods of preparation, properties, reactions and uses",
+        "Alcohols: identification of primary, secondary and tertiary alcohols; dehydration mechanism",
+        "Phenols: acidic nature, electrophilic substitution, halogenation, nitration, sulphonation and Reimer-Tiemann reaction",
+        "Ethers: structure",
+        "Aldehydes and ketones: carbonyl group, nucleophilic addition, relative reactivities and addition of HCN/NH3 derivatives",
+        "Grignard reagent, oxidation, reduction (Wolff-Kishner/Clemmensen), alpha-hydrogen acidity, aldol, Cannizzaro and haloform reactions",
+        "Chemical tests to distinguish aldehydes and ketones",
+        "Carboxylic-acid acidity and factors affecting it"
+      ],
+      "trendAvg": 1.7,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Hard",
+      "hours": 8,
+      "prereq": [
+        "C14"
+      ]
+    },
+    {
+      "id": "C18",
+      "subject": "Chemistry",
+      "title": "Organic Compounds Containing Nitrogen",
+      "official": true,
+      "topics": [
+        "General preparation, properties, reactions and uses",
+        "Amines: nomenclature, classification, structure and basic character",
+        "Identification of primary, secondary and tertiary amines",
+        "Diazonium salts and importance in synthetic organic chemistry"
+      ],
+      "trendAvg": 1.6,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Medium",
+      "hours": 5,
+      "prereq": [
+        "C14"
+      ]
+    },
+    {
+      "id": "C19",
+      "subject": "Chemistry",
+      "title": "Biomolecules",
+      "official": true,
+      "topics": [
+        "General introduction and importance of biomolecules",
+        "Carbohydrates: classification, aldoses/ketoses, glucose/fructose and constituent monosaccharides of sucrose/lactose/maltose",
+        "Proteins: amino acids, peptide bonds, polypeptides, protein structures (qualitative), denaturation and enzymes",
+        "Vitamins: classification and functions",
+        "Nucleic acids: chemical constitution and biological functions of DNA/RNA",
+        "Hormones: general introduction"
+      ],
+      "trendAvg": 1.3,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 4,
+      "prereq": []
+    },
+    {
+      "id": "C20",
+      "subject": "Chemistry",
+      "title": "Principles Related to Practical Chemistry",
+      "official": true,
+      "topics": [
+        "Detection of nitrogen, sulphur and halogens in organic compounds",
+        "Detection of hydroxyl (alcoholic/phenolic), carbonyl (aldehyde/ketone), carboxyl and amino groups",
+        "Preparations: Mohr's salt and potash alum",
+        "Organic preparations: acetanilide, p-nitroacetanilide, aniline yellow and iodoform",
+        "Titrimetric principles: acids/bases/indicators, oxalic acid vs KMnO4, Mohr's salt vs KMnO4",
+        "Qualitative salt analysis: prescribed cations Pb2+, Cu2+, Al3+, Fe3+, Zn2+, Ni2+, Ca2+, Ba2+, Mg2+, NH4+",
+        "Qualitative salt analysis: prescribed anions carbonate, sulphide, sulphate, nitrate, nitrite, chloride, bromide and iodide (insoluble salts excluded)",
+        "Experimental principles: enthalpy of solution of CuSO4 and enthalpy of neutralisation of strong acid/base",
+        "Preparation of lyophilic and lyophobic sols",
+        "Kinetic study of iodide ions with hydrogen peroxide at room temperature"
+      ],
+      "trendAvg": 0.9,
+      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSample": "9 shifts · April 2026 session only",
+      "difficulty": "Easy",
+      "hours": 5,
+      "prereq": []
+    }
+  ]
+}
