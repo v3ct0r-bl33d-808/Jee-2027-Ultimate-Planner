@@ -289,7 +289,7 @@
             <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary sections">
                 <button onclick="switchView('syllabus')" id="nav-syllabus" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-950/60 border border-indigo-500/60">
                     <i data-lucide="check-square" class="w-4 h-4"></i>
-                    Legacy 80–20 Highlights
+                    Chapter Highlights
                 </button>
                 <button onclick="switchView('tests')" id="nav-tests" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/70 border border-slate-800">
                     <i data-lucide="monitor-play" class="w-4 h-4"></i>
@@ -336,15 +336,15 @@
                         </div>
                         <div class="no-print inline-flex items-center gap-2 px-3 py-1 bg-slate-900/70 border border-slate-700/70 rounded-full text-xs text-slate-300">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="total-chapter-count">72 legacy groupings · not official units</span>
+                            <span id="total-chapter-count">72 chapter groups · extra revision reference</span>
                         </div>
                     </div>
 
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight print-text">
-                        Legacy 80–20 Highlights · Supplementary Reference
+                        Chapter Highlights & Revision Checklist
                     </h2>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl print-text">
-                        This is an older curated chapter-highlight view retained for reference. It is <strong class="text-amber-300">not the official syllabus master</strong>, its old question-count labels are not validated, and its deleted-topic notes are not evidence of hidden NTA questions. Use <strong class="text-indigo-300">Shakti Study Command Centre</strong> for the official 2027 syllabus, topic-level status, source-labelled past-paper trends, revision queue and study planner. No checklist can guarantee a percentile or predict a shift.
+                        This section keeps the original chapter highlights as an additional revision reference. Its practice groups and old question-count labels are guide labels only, not verified NTA weightage. For complete syllabus coverage, topic-by-topic progress and the evidence-based study plan, use <strong class="text-indigo-300">Shakti Study Command Centre</strong>. No topic or score is guaranteed.
                     </p>
 
                     <!-- Quick Metric Trackers (SVG Progress Rings Preserved) -->
@@ -435,7 +435,7 @@
                     <!-- Search Bar -->
                     <div class="relative flex-1 lg:max-w-md">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="syllabus-search" type="text" oninput="renderChapters()" placeholder="Search legacy chapter prompts and micro-topics..."
+                        <input id="syllabus-search" type="text" oninput="renderChapters()" placeholder="Search chapter names and revision topics..."
                             class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
                     </div>
                 </div>
@@ -443,7 +443,7 @@
                 <!-- Strategic Filters + Class Filter -->
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-1 border-t border-slate-800/60">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-semibold text-slate-400 mr-1">Legacy group (unverified):</span>
+                        <span class="text-xs font-semibold text-slate-400 mr-1">Browse by practice type:</span>
                         <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-white border border-slate-700">All</button>
                         <button onclick="setFilter('hyg')" id="filter-hyg" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-rose-400 hover:bg-rose-950/30 border border-rose-950/50">Legacy Group A</button>
                         <button onclick="setFilter('ek')" id="filter-ek" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-950 text-emerald-400 hover:bg-emerald-950/30 border border-emerald-950/50">Legacy Group B</button>
@@ -1636,11 +1636,11 @@
 
         function getCategoryLabel(category) {
             switch (category) {
-                case 'hyg': return { text: 'LEGACY GROUP A · UNVERIFIED', class: 'bg-rose-950/50 text-rose-300 border-rose-900/50' };
-                case 'ek': return { text: 'LEGACY GROUP B · UNVERIFIED', class: 'bg-emerald-950/50 text-emerald-300 border-emerald-900/50' };
-                case 'rb': return { text: 'LEGACY GROUP C · UNVERIFIED', class: 'bg-amber-950/50 text-amber-300 border-amber-900/50' };
-                case 'ieg': return { text: 'LEGACY GROUP D · UNVERIFIED', class: 'bg-sky-950/50 text-sky-300 border-sky-900/50' };
-                default: return { text: 'LEGACY GENERAL', class: 'bg-slate-800 text-slate-300 border-slate-700' };
+                case 'hyg': return { text: 'Detailed Practice', class: 'bg-rose-950/50 text-rose-300 border-rose-900/50' };
+                case 'ek': return { text: 'Quick-Revision Topics', class: 'bg-emerald-950/50 text-emerald-300 border-emerald-900/50' };
+                case 'rb': return { text: 'Additional Practice', class: 'bg-amber-950/50 text-amber-300 border-amber-900/50' };
+                case 'ieg': return { text: 'Independent Practice', class: 'bg-sky-950/50 text-sky-300 border-sky-900/50' };
+                default: return { text: 'Other Topics', class: 'bg-slate-800 text-slate-300 border-slate-700' };
             }
         }
 
@@ -1704,9 +1704,9 @@
                                 <div>
                                     <h3 class="text-lg font-extrabold text-white print-text">${ch.title}</h3>
                                     <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-medium">
-                                        <span>Legacy label: not a validated weightage</span>
+                                        <span>Extra revision group · not a weightage claim</span>
                                         <span>•</span>
-                                        <span class="text-indigo-300 print-text">Legacy class mapping: ${ch.cls}</span>
+                                        <span class="text-indigo-300 print-text">Class ${ch.cls} reference</span>
                                     </div>
                                 </div>
                             </div>
@@ -1715,13 +1715,13 @@
                             </span>
                         </div>
                         <div class="space-y-1">
-                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2 px-1">Legacy topic prompts · not complete syllabus</span>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2 px-1">Suggested revision topics · check with official syllabus</span>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${topicsMarkup}</div>
                         </div>
                         <div class="bg-amber-950/20 border border-amber-900/35 rounded-2xl p-4 space-y-1.5">
                             <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
                                 <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-                                ⚠️ LEGACY SUPPLEMENTARY NOTE · NOT NTA EVIDENCE
+                                ⚠️ STUDY NOTE · CROSS-CHECK OFFICIAL SYLLABUS
                             </div>
                             <p class="text-xs text-amber-200/85 leading-relaxed print-text">${ch.safety}</p>
                         </div>
