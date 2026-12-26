@@ -96,6 +96,17 @@ The apps use browser `localStorage`; no study records are sent to a server. Data
 
 NTA does not promise chapter-wise question counts. Third-party analyses differ in how mixed-topic questions are assigned, and paper composition varies by shift and year. This dashboard deliberately displays historical trends as estimates rather than fixed weightage.
 
+
+## Validation
+
+The repository includes no-dependency smoke checks in `tests/validate.mjs`. Run them from the repository root with Node.js 22 or later:
+
+```bash
+node tests/validate.mjs
+```
+
+The `Validate JEE study dashboard` GitHub Actions workflow runs these checks on pushes and pull requests. They verify the 54-unit / 323-prompt syllabus structure, subject split, app-script syntax, key controls, preserved homepage views, source and README markers, and a marking-scheme calculation. The browser interaction flows were additionally exercised in a lightweight DOM test harness during implementation; visual QA on all browser/device combinations is not implied by these smoke checks.
+
 ## Engineering notes
 
 - Static HTML/CSS/JavaScript; no framework or server-side dependencies.
