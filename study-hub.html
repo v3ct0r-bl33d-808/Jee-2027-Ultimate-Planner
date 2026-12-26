@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Shakti's JEE Main 2027 Study Command Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263850;--muted:#91a2ba;--text:#edf4ff;--cyan:#42d7ef;--green:#4adea1;--violet:#a78bfa;--amber:#fbbf55;--rose:#fb8d9f;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% -10%,#15334c 0,transparent 38%),radial-gradient(ellipse at 100% 0%,#24204b 0,transparent 34%),linear-gradient(145deg,#080d18,#0a1220 52%,#090d19);background-attachment:fixed;color:var(--text);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:#8edcf1}.shell{max-width:1420px;margin:auto;padding:0 22px 48px}.top{position:sticky;top:0;z-index:20;background:#080d18ed;backdrop-filter:blur(18px);border-bottom:1px solid #26364c;margin:0 -22px;padding:12px 22px}.topinner{max-width:1376px;margin:auto}.brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#12b9d5,#8265ed);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 30px #26c8e533}.brand h1{font:700 clamp(17px,2.3vw,23px) 'Space Grotesk';margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px}.topactions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#142238;color:#d9e7f7;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700}.btn:hover{border-color:#4386a3;background:#173149}.btn.primary{background:#15506a;border-color:#2c98b7;color:#eaffff}.btn.green{background:#10392d;border-color:#247657;color:#b5ffe0}.btn.red{background:#351a29;border-color:#784052;color:#ffc0cb}.btn.ghost{background:transparent}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0 1px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#101a2b;color:#aabbd0;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}.nav button.active{background:#1b5367;color:#e5fbff;border-color:#2a9ab2}.main{padding:22px 0}.hero{display:grid;grid-template-columns:1.6fr repeat(3,minmax(130px,.65fr));gap:12px;margin-bottom:16px}.heroLead,.stat,.panel,.next{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,29,48,.96),rgba(10,19,33,.98));border-radius:16px;box-shadow:var(--shadow)}.heroLead{padding:20px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);font-weight:800}.heroLead h2{font:700 clamp(23px,3.4vw,36px)/1.08 'Space Grotesk';margin:9px 0}.heroLead p{margin:0;color:var(--muted);line-height:1.55;font-size:13px;max-width:680px}.stat{padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:120px}.stat small{color:var(--muted);font-size:11px}.stat strong{font:700 27px 'Space Grotesk';display:block;margin:7px 0 2px}.stat span{font-size:10px;color:#a9bdd4}.stat .good{color:var(--green)}.stat .warn{color:var(--amber)}.notice{padding:11px 13px;border:1px solid #66532b;background:#291f10;color:#f7d99d;border-radius:12px;font-size:11px;line-height:1.5;margin-bottom:15px}.notice a{color:#ffe7a6}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.panel{padding:17px;margin-bottom:12px}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}.panelhead h2{font:700 18px 'Space Grotesk';margin:0}.panelhead p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.45}.subjectstats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.substat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0b1626}.substat h3{font-size:12px;margin:0 0 8px}.substat small{color:var(--muted);font-size:10px}.track{height:7px;background:#25364d;border-radius:20px;overflow:hidden;margin:8px 0 5px}.track i{display:block;height:100%;background:linear-gradient(90deg,#35c7e7,#49dfa3);border-radius:20px}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted)}.next{padding:17px;display:flex;flex-direction:column;gap:9px}.next h3{font:700 19px 'Space Grotesk';margin:4px 0}.next p{font-size:12px;line-height:1.5;color:#b6c7dc;margin:0}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:10px;padding:5px 8px;border-radius:7px;border:1px solid #304963;background:#14253a;color:#bdd0e5}.chip.high{background:#382219;border-color:#87532a;color:#ffce8b}.chip.freq{background:#143446;border-color:#2b6e83;color:#a8eaff}.chip.support{background:#2c2445;border-color:#65508d;color:#d4c3ff}.chip.low{background:#252d39;border-color:#435166;color:#c0cbd9}.chip.official{background:#14392e;border-color:#23654f;color:#b2f4d8}.prioritybar{display:flex;gap:8px;flex-wrap:wrap}.prioritybar label{font-size:10px;color:var(--muted)}.prioritybar select,.field input,.field select,.field textarea,.filters input,.filters select,.topicrow select,.testrow input,.testrow textarea{background:#081321;color:var(--text);border:1px solid #344b66;border-radius:9px;padding:8px;width:100%;min-width:0}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;color:var(--muted);font-weight:700}.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(125px,1fr));gap:8px;margin:12px 0}.filters input,.filters select{height:38px;font-size:11px}.unit{border:1px solid var(--line);background:#0d192a;border-radius:13px;margin:9px 0;overflow:hidden}.unithead{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 14px;align-items:center}.unithead h3{font-size:13px;margin:0}.unithead p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.4}.unitbuttons{display:flex;gap:6px;align-items:center}.unitdetails{border-top:1px solid #24364c;padding:10px 13px 12px}.topicrow{display:grid;grid-template-columns:minmax(220px,1.6fr) 145px 80px 70px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #1d3045}.topicrow:last-child{border-bottom:0}.topicrow strong{display:block;font-size:11px;line-height:1.4}.topicrow small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.topicrow select{font-size:10px;padding:7px}.topicops{display:flex;gap:5px;justify-content:flex-end}.iconbtn{padding:6px 8px;font-size:10px;border:1px solid var(--line);background:#132238;color:#c8d8ea;border-radius:8px}.topiclog{display:grid;grid-template-columns:2fr repeat(3,minmax(100px,1fr));gap:8px;padding:9px 0 12px}.topiclog textarea{min-height:36px;resize:vertical}.empty{padding:24px;border:1px dashed #3d526c;border-radius:12px;color:var(--muted);text-align:center;font-size:12px}.hidden{display:none!important}.plancontrols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.planlist{display:grid;gap:8px;margin-top:12px}.planitem{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);background:#0d192a;padding:11px;border-radius:11px}.planitem .num{width:30px;height:30px;border-radius:9px;background:#14364a;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:11px}.planitem b{font-size:11px}.planitem p{font-size:10px;color:var(--muted);margin:4px 0 0}.metricgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.metric{border:1px solid var(--line);background:#0b1626;border-radius:11px;padding:11px}.metric small{display:block;color:var(--muted);font-size:9px}.metric strong{display:block;font:700 21px 'Space Grotesk';margin-top:5px;color:var(--cyan)}.testlist{display:grid;gap:9px}.testrow{border:1px solid var(--line);background:#0d192a;border-radius:12px;padding:12px}.testhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.testhead b{font-size:12px}.testfields{display:grid;grid-template-columns:repeat(4,minmax(80px,1fr));gap:8px;margin-top:9px}.testfields label{font-size:9px;color:var(--muted)}.testfields input{margin-top:4px}.testrow textarea{margin-top:8px;min-height:35px;font-size:10px}.testsummary{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#b6c7dc;margin-top:9px}.testsummary b{color:var(--amber)}.revisionlist{display:grid;gap:7px}.revisionitem{border:1px solid var(--line);background:#0d192a;border-radius:10px;padding:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}.revisionitem b{font-size:11px}.revisionitem small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.settingsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.modal{position:fixed;inset:0;background:#02050bcc;z-index:60;display:grid;place-items:center;padding:16px}.modalbox{width:min(620px,100%);max-height:90vh;overflow:auto;border:1px solid #3a506d;border-radius:16px;background:#0d192a;box-shadow:var(--shadow);padding:17px}.modalbox h2{font:700 18px 'Space Grotesk';margin:0 0 12px}.modalgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.footer{padding:18px 0;text-align:center;color:#7488a2;font-size:10px}.error{border:1px solid #8c394a;background:#321522;color:#ffc6ce;padding:15px;border-radius:12px}
+@media(max-width:1100px){.hero{grid-template-columns:repeat(3,1fr)}.heroLead{grid-column:1/-1}.filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.shell{padding:0 12px 35px}.top{margin:0 -12px;padding:10px 12px}.hero{grid-template-columns:repeat(2,1fr)}.heroLead{grid-column:1/-1}.grid2{grid-template-columns:1fr}.subjectstats{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:1/-1}.topicrow{grid-template-columns:1fr 120px}.topicrow>.tiny,.topicrow>.difficulty{display:none}.topicops{grid-column:1/-1;justify-content:flex-start}.topiclog{grid-template-columns:1fr 1fr}.plancontrols{grid-template-columns:repeat(2,1fr)}.metricgrid{grid-template-columns:repeat(2,1fr)}.testfields{grid-template-columns:repeat(2,1fr)}.settingsgrid{grid-template-columns:1fr}.modalgrid{grid-template-columns:1fr}.unithead{grid-template-columns:1fr}.unitbuttons{justify-content:flex-start}.planitem{grid-template-columns:32px 1fr}.planitem>.chip{grid-column:2;justify-self:start}}
+@media print{.topactions,.nav,.no-print,.btn,.filters{display:none!important}body{background:#fff;color:#111}.panel,.stat,.heroLead,.next,.unit{box-shadow:none;background:#fff;color:#111;border-color:#ccc}.muted,.tiny{color:#444}.main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topinner">
+  <div class="brandrow">
+   <div class="brand"><div class="logo">⚡</div><div><h1>Shakti's JEE Main 2027 Command Centre</h1><p>Official-syllabus tracker · evidence-labelled trends · adaptive study planner</p></div></div>
+   <div class="topactions no-print"><a class="btn ghost" href="./index.html">← Main dashboard</a><button class="btn" id="exportBtn">Export backup</button><label class="btn" for="importFile">Import backup<input id="importFile" type="file" accept="application/json" hidden></label><button class="btn green" id="settingsTop">Configure plan</button></div>
+  </div>
+  <nav class="nav no-print" aria-label="Study dashboard sections">
+   <button class="active" data-section="dashboard">Overview</button><button data-section="syllabus">Syllabus & Topics</button><button data-section="planner">Study Planner</button><button data-section="revision">Revision & MTG Tests</button><button data-section="settings">Settings & Sources</button>
+  </nav>
+ </div>
+</header>
+<div class="shell main">
+ <div id="loadError" class="error hidden" role="alert"></div>
+ <div id="appContent" class="hidden">
+  <section class="hero">
+   <div class="heroLead"><div class="eyebrow">Personal study system · Shakti</div><h2>Study the right topic next.<br>Measure what actually improves.</h2><p id="welcomeLine">Your official JEE Main 2027 Paper 1 syllabus, prioritised using transparent past-paper samples and your own progress. No chapter is guaranteed; no prescribed unit is silently dropped.</p></div>
+   <div class="stat"><small>Official syllabus topics</small><strong id="kpiCoverage">0%</strong><span id="kpiCoverageSub">0 / 0 completed</span></div>
+   <div class="stat"><small>High-return topics remaining</small><strong class="warn" id="kpiHigh">0</strong><span>High / frequent trend bands</span></div>
+   <div class="stat"><small>Estimated study time left</small><strong id="kpiHours">0h</strong><span id="kpiHoursSub">At current topic estimates</span></div>
+  </section>
+  <div class="notice"><b>Evidence note:</b> all 54 NTA-listed units are essential syllabus coverage. Trend bands are derived from a third-party count of nine April 2026 shifts, not official NTA weightage. The sample is limited and shift-wise variation is real. <a href="https://testguru.co/jee-main/chapter-wise-weightage/" target="_blank" rel="noopener">View the counting method</a> · <a href="https://jeemain.nta.nic.in/document/syllabus-2027/" target="_blank" rel="noopener">Official NTA 2027 syllabus</a>.</div>
+
+  <section id="view-dashboard">
+   <div class="grid2">
+    <div class="panel">
+     <div class="panelhead"><div><h2>Subject-wise syllabus progress</h2><p>Topic completion counts are based on the official NTA micro-topic list.</p></div><span class="chip official">54 official units</span></div>
+     <div class="subjectstats" id="subjectStats"></div>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><h2>Priority mix</h2><p>Priority changes study order, not syllabus inclusion.</p></div></div>
+     <div id="priorityMix" class="revisionlist"></div>
+    </div>
+   </div>
+   <div class="grid2">
+    <div class="next" id="nextBest">
+     <div class="eyebrow">Next best action</div><h3>Loading your next topic…</h3><p>Choose a topic with high return per hour and use your own weak-area data.</p>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><h2>Attention needed</h2><p>Topics requiring revision or already overdue.</p></div><button class="btn" data-goto="revision">Open revision centre</button></div>
+     <div id="attentionList" class="revisionlist"></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><h2>Fast-start plans</h2><p>Use a short runway without pretending lower-frequency chapters are removed from the syllabus.</p></div><button class="btn primary" data-goto="planner">Build a personalised plan</button></div>
+    <div class="metricgrid">
+     <div class="metric"><small>Minimum viable focus</small><strong>High ROI first</strong><span class="tiny">A time-limited shortlist; remainder stays in complete syllabus.</span></div>
+     <div class="metric"><small>Balanced plan</small><strong>All tiers</strong><span class="tiny">Prioritise trends and your weak topics, then rotate subjects.</span></div>
+     <div class="metric"><small>Complete coverage</small><strong>All 323 prompts</strong><span class="tiny">Official micro-topic checklist; estimates can be edited.</span></div>
+     <div class="metric"><small>Study time</small><strong id="budgetDisplay">—</strong><span class="tiny">Based on your configurable daily availability and planning date.</span></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="view-syllabus" class="hidden">
+   <div class="panel">
+    <div class="panelhead"><div><h2>Official syllabus and micro-topic tracker</h2><p>Every topic below maps to the NTA 2027 Paper 1 syllabus. Change each status and record practice, notes and revision dates.</p></div><div class="topactions"><button class="btn" id="addTopicBtn">+ Add / edit topic</button><button class="btn" id="resetFilters">Reset filters</button></div></div>
+    <div class="filters">
+     <input id="search" type="search" placeholder="Search units, micro-topics or notes…" aria-label="Search syllabus">
+     <select id="fSubject" aria-label="Filter subject"><option value="all">All subjects</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select>
+     <select id="fPriority" aria-label="Filter priority"><option value="all">All priority bands</option><option value="high">Highest return</option><option value="frequent">Frequently tested</option><option value="support">Important supporting</option><option value="lower">Lower recent frequency</option></select>
+     <select id="fStatus" aria-label="Filter status"><option value="all">All statuses</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option><option value="revision">Needs revision</option></select>
+     <select id="fDifficulty" aria-label="Filter difficulty"><option value="all">All difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+     <select id="fSort" aria-label="Sort topics"><option value="roi">Sort: Return / hour</option><option value="marks">Sort: Historical marks</option><option value="time">Sort: Least time</option><option value="difficulty">Sort: Difficulty</option><option value="name">Sort: Name</option><option value="status">Sort: Status</option></select>
+    </div>
+    <div class="prioritybar"><span class="chip official">Official unit = essential</span><span class="chip high">Highest return ≥ 2.0 q/paper</span><span class="chip freq">Frequent ≥ 1.3 q/paper</span><span class="chip support">Supporting ≥ 0.8 q/paper</span><span class="chip low">Lower recent count &lt; 0.8 q/paper</span></div>
+    <div id="syllabusList" aria-live="polite"></div>
+   </div>
+  </section>
+
+  <section id="view-planner" class="hidden">
+   <div class="panel">
+    <div class="panelhead"><div><h2>Adaptive study planner</h2><p>Generates a prioritised queue from your remaining topics, difficulty, historic trend band, study time and revision flags.</p></div></div>
+    <div class="plancontrols">
+     <div class="field"><label for="planMode">Plan scope</label><select id="planMode"><option value="minimum">Minimum viable focus</option><option value="balanced" selected>Balanced preparation</option><option value="complete">Complete official syllabus</option></select></div>
+     <div class="field"><label for="planHours">Available hours per day</label><input id="planHours" type="number" min="0.5" max="16" step="0.5"></div>
+     <div class="field"><label for="planDate">Planning target date</label><input id="planDate" type="date"></div>
+     <div class="field"><label for="planSubject">Subject balance</label><select id="planSubject"><option value="balanced">Balanced PCM</option><option value="weakest">Weakest subject first</option><option value="roi">Highest return first</option></select></div>
+    </div>
+    <div class="topactions" style="margin-top:12px"><button class="btn primary" id="generatePlan">Generate study plan</button><button class="btn" id="printPlan">Print plan</button><span class="tiny" id="planBudgetLabel"></span></div>
+    <div id="planSummary" class="metricgrid"></div>
+    <div id="planList" class="planlist"><div class="empty">Generate a plan to see your recommended next study blocks.</div></div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><h2>Postpone only with a reason</h2><p>These are not official JEE Main 2027 Paper 1 units or not explicitly named subtopics. They may still matter for other exams, school work or prerequisites.</p></div></div>
+    <div class="revisionlist" id="postponeList"></div>
+   </div>
+  </section>
+
+  <section id="view-revision" class="hidden">
+   <div class="grid2">
+    <div class="panel"><div class="panelhead"><div><h2>Revision queue</h2><p>Completed topics become revision candidates on their next-review date.</p></div><span class="chip" id="revisionCount">0 due</span></div><div class="revisionlist" id="revisionList"></div></div>
+    <div class="panel"><div class="panelhead"><div><h2>MTG · 10 full-length mock records</h2><p>Official 2027 Paper 1 pattern: 25 questions per subject; +4 correct, −1 incorrect, 0 unanswered.</p></div><span class="chip official">300 marks</span></div><div class="metricgrid" id="testStats"></div><div id="testAnalysis" class="empty">Enter at least one test to generate a useful performance analysis.</div></div>
+   </div>
+   <div class="panel"><div class="panelhead"><div><h2>Test history · ten attempts</h2><p>Enter correct, wrong and skipped counts for each subject. Counts are validated against 25 questions.</p></div></div><div class="testlist" id="testList"></div></div>
+  </section>
+
+  <section id="view-settings" class="hidden">
+   <div class="panel">
+    <div class="panelhead"><div><h2>Study configuration</h2><p>These values shape planning calculations. Change them as your timetable or exam plan changes.</p></div><span class="chip">Saved in this browser</span></div>
+    <div class="settingsgrid">
+     <div class="field"><label for="cfgName">Name / dashboard label</label><input id="cfgName" maxlength="40"></div>
+     <div class="field"><label for="cfgTarget">Target score (out of 300)</label><input id="cfgTarget" type="number" min="0" max="300"></div>
+     <div class="field"><label for="cfgBaseline">Baseline score (out of 300)</label><input id="cfgBaseline" type="number" min="0" max="300"></div>
+     <div class="field"><label for="cfgHours">Available study hours per day</label><input id="cfgHours" type="number" min="0.5" max="16" step="0.5"></div>
+     <div class="field"><label for="cfgDate">Your planning target date</label><input id="cfgDate" type="date"></div>
+     <div class="field"><label>Exam window (official bulletin)</label><input value="20–24 Jan 2027 and 28 Jan 2027" disabled></div>
+    </div>
+    <div class="topactions" style="margin-top:13px"><button class="btn primary" id="saveSettings">Save configuration</button><span class="tiny" id="settingsMessage"></span></div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><h2>Priority and evidence rules</h2><p>How this dashboard chooses the next topic.</p></div></div>
+    <div class="revisionlist">
+     <div class="revisionitem"><div><b>Essential / official</b><small>All 54 units and 323 checklist prompts are taken from the NTA 2027 Paper 1 syllabus. Lower trend does not mean removable.</small></div><span class="chip official">Required</span></div>
+     <div class="revisionitem"><div><b>Highest return</b><small>Historical average ≥ 2.0 questions per paper in the nine-shift sample.</small></div><span class="chip high">High</span></div>
+     <div class="revisionitem"><div><b>Frequently tested</b><small>Historical average ≥ 1.3 and below 2.0 questions per paper.</small></div><span class="chip freq">Frequent</span></div>
+     <div class="revisionitem"><div><b>Important supporting</b><small>Historical average ≥ 0.8 and below 1.3 questions per paper. Prerequisites can lift their personal priority.</small></div><span class="chip support">Support</span></div>
+     <div class="revisionitem"><div><b>Lower recent frequency</b><small>Historical average below 0.8 questions per paper in this sample. Still part of the official syllabus.</small></div><span class="chip low">Lower</span></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><h2>Sources and assumptions</h2><p>Keep trend data separate from official syllabus facts.</p></div></div>
+    <p class="muted" style="font-size:12px;line-height:1.6"><b>Official syllabus:</b> National Testing Agency, JEE Main 2027 Paper 1 syllabus PDF (retrieved 26 December 2026).<br><a href="https://jeemain.nta.nic.in/document/syllabus-2027/" target="_blank" rel="noopener">NTA syllabus page</a> · <a href="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf" target="_blank" rel="noopener">Official syllabus PDF</a>.<br><b>Trend estimate:</b> TestGuru's third-party manual classification of nine April 2026 shifts. Its author notes that classification can vary for mixed-topic questions and that this is one session only. <a href="https://testguru.co/jee-main/chapter-wise-weightage/" target="_blank" rel="noopener">Read methodology and tables</a>.<br><b>Assumption:</b> your baseline and goal start at 145/300 and 220/300, based on the existing planner. Available time defaults to 4 hours/day and the planning date defaults to 22 January 2027; both are editable, and the actual shift is not assumed confirmed.</p>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><h2>Data and privacy</h2><p>No login or backend. Your progress stays in this browser.</p></div></div>
+    <p class="muted" style="font-size:12px">Export backups regularly if you use another device or browser. Import accepts only this dashboard's JSON backup format. Clearing browser data can remove locally saved progress.</p>
+    <div class="topactions"><button class="btn" id="exportBtn2">Export progress JSON</button><label class="btn" for="importFile2">Import progress JSON<input id="importFile2" type="file" accept="application/json" hidden></label><button class="btn red" id="resetData">Reset my progress</button></div>
+   </div>
+  </section>
+  <footer class="footer">Shakti's JEE Main 2027 tracker · Official scope is syllabus-based; trend data is historical, sample-limited and never a guarantee.</footer>
+ </div>
+</div>
+
+<div id="topicModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+ <div class="modalbox">
+  <h2 id="topicModalTitle">Add a custom topic</h2>
+  <form id="topicForm">
+   <div class="modalgrid">
+    <div class="field"><label for="topicUnit">Official unit</label><select id="topicUnit" required></select></div>
+    <div class="field"><label for="topicDifficulty">Difficulty</label><select id="topicDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+    <div class="field" style="grid-column:1/-1"><label for="topicTitle">Topic / micro-topic</label><input id="topicTitle" required maxlength="180"></div>
+    <div class="field"><label for="topicMinutes">Estimated time (minutes)</label><input id="topicMinutes" type="number" min="10" max="600" value="45" required></div>
+    <div class="field"><label for="topicReason">Reason / prerequisite (optional)</label><input id="topicReason" maxlength="180"></div>
+   </div>
+   <div class="modalactions"><button class="btn ghost" type="button" id="cancelTopic">Cancel</button><button class="btn primary" type="submit">Save topic</button></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const STORE_KEY='shakti-jee-command-centre-v1';
+const DEFAULT_CONFIG={name:'Shakti',target:220,baseline:145,hoursPerDay:4,planningDate:'2027-01-22'};
+let DATA=null,STATE=loadState(),ACTIVE='dashboard',PLAN=[];
+const $=id=>document.getElementById(id);
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(x&&x.version===1)return x}catch(e){}return{version:1,config:{...DEFAULT_CONFIG},topics:{},customTopics:[],tests:Array.from({length:10},(_,i)=>({name:'MTG Mock '+(i+1),date:'',subjects:{Mathematics:{correct:'',wrong:'',skipped:''},Physics:{correct:'',wrong:'',skipped:''},Chemistry:{correct:'',wrong:'',skipped:''}},notes:''}))}}
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(STATE))}catch(e){console.warn('Local progress save failed',e)}}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function getCfg(){return STATE.config}
+function getUnits(){return DATA.units}
+function allTopicRecords(){
+ const arr=[];
+ getUnits().forEach(u=>u.topics.forEach((title,i)=>{
+  const id=u.id+'-t'+i,meta=STATE.topics[id]||{};
+  arr.push({id,unit:u,title:meta.title||title,baseTitle:title,custom:false,hours:meta.hours??(u.hours/u.topics.length),difficulty:meta.difficulty||u.difficulty,state:meta,priority:tier(u),roi:roi(u,meta),marks:u.trendAvg*4});
+ }));
+ (STATE.customTopics||[]).forEach(t=>{const u=getUnits().find(x=>x.id===t.unitId);if(!u)return;const meta=STATE.topics[t.id]||{};arr.push({id:t.id,unit:u,title:meta.title||t.title,baseTitle:t.title,custom:true,hours:meta.hours??t.hours,difficulty:meta.difficulty||t.difficulty,state:meta,priority:tier(u),roi:roi(u,meta),marks:u.trendAvg*4})});
+ return arr;
+}
+function tier(u){if(u.trendAvg>=2)return'high';if(u.trendAvg>=1.3)return'frequent';if(u.trendAvg>=.8)return'support';return'lower'}
+function tierLabel(t){return({high:'Highest return',frequent:'Frequently tested',support:'Important supporting',lower:'Lower recent frequency'})[t]||t}
+function tierClass(t){return({high:'high',frequent:'freq',support:'support',lower:'low'})[t]||''}
+function statusLabel(s){return({'not-started':'Not started','in-progress':'In progress','completed':'Completed','revision':'Needs revision'})[s||'not-started']}
+function statusOf(r){return r.state.status||'not-started'}
+function roi(u,meta={}){const s=STATE.topics;let pressure=statusOf({state:meta})==='revision'?1.65:statusOf({state:meta})==='in-progress'?1.15:1;const weak=Number(meta.practiceWrong||0),done=Number(meta.practiceDone||0);const personal=weak>0?Math.min(1.5,1+weak/Math.max(10,done+1)*.35):1;return (u.trendAvg*4/Math.max(.5,u.hours))*pressure*personal}
+function hoursLeft(){return allTopicRecords().filter(r=>statusOf(r)!=='completed').reduce((a,r)=>a+r.hours,0)}
+function calcStats(subject=null){const rows=allTopicRecords().filter(r=>!subject||r.unit.subject===subject);return{total:rows.length,done:rows.filter(r=>statusOf(r)==='completed').length,progress:rows.length?Math.round(rows.filter(r=>statusOf(r)==='completed').length/rows.length*100):0,revision:rows.filter(r=>statusOf(r)==='revision').length,highLeft:rows.filter(r=>['high','frequent'].includes(r.priority)&&statusOf(r)!=='completed').length,hours:rows.filter(r=>statusOf(r)!=='completed').reduce((a,r)=>a+r.hours,0)}}
+function overdueRows(){const t=today();return allTopicRecords().filter(r=>statusOf(r)==='revision'||(r.state.nextRevision&&r.state.nextRevision<=t&&statusOf(r)==='completed'))}
+function bestTopic(){return allTopicRecords().filter(r=>statusOf(r)!=='completed').sort((a,b)=>b.roi-a.roi)[0]}
+function datePlus(d,n){const x=new Date((d||today())+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function priorityText(u){return tierLabel(tier(u))+' · '+u.trendAvg.toFixed(1)+' q/paper sample avg'}
+function refreshDashboard(){
+ const s=calcStats(),k=$('kpiCoverage');k.textContent=s.progress+'%';$('kpiCoverageSub').textContent=s.done+' / '+s.total+' checklist items completed';$('kpiHigh').textContent=s.highLeft;$('kpiHours').textContent=s.hours.toFixed(1)+'h';$('kpiHoursSub').textContent='Estimated remaining time · editable estimates';$('welcomeLine').textContent='Welcome, '+getCfg().name+'. Your official JEE Main 2027 syllabus is tracked topic by topic. Use the evidence-labelled trend data to order your work, then let your own errors move weak topics up.';
+ $('subjectStats').innerHTML=['Mathematics','Physics','Chemistry'].map(sub=>{const x=calcStats(sub);return '<div class="substat"><h3>'+sub+'</h3><strong>'+x.progress+'%</strong><div class="track"><i style="width:'+x.progress+'%"></i></div><small>'+x.done+'/'+x.total+' topics · '+x.highLeft+' high/frequent left</small></div>'}).join('');
+ const bands=['high','frequent','support','lower'];$('priorityMix').innerHTML=bands.map(t=>{const rows=allTopicRecords().filter(r=>r.priority===t),left=rows.filter(r=>statusOf(r)!=='completed').length;return '<div class="revisionitem"><div><b>'+tierLabel(t)+'</b><small>'+left+' remaining of '+rows.length+' topics</small></div><span class="chip '+tierClass(t)+'">'+(rows.length?Math.round((rows.length-left)/rows.length*100):0)+'% done</span></div>'}).join('');
+ const n=bestTopic();$('nextBest').innerHTML=n?'<div class="eyebrow">Next best action · Shakti</div><div class="chips"><span class="chip official">'+safe(n.unit.subject)+'</span><span class="chip '+tierClass(n.priority)+'">'+tierLabel(n.priority)+'</span><span class="chip">'+n.hours.toFixed(1)+' h</span></div><h3>'+safe(n.title)+'</h3><p><b>'+safe(n.unit.title)+'</b> · '+safe(n.unit.trendAvg.toFixed(1))+' questions per paper in a nine-shift April 2026 sample. Trend is a revision signal, not a prediction. Estimated return: '+(n.marks/n.unit.topics.length).toFixed(1)+' historical-average marks-equivalent per checklist item.</p><div class="topactions"><button class="btn primary" data-start="'+safe(n.id)+'">Mark in progress</button><button class="btn" data-open-unit="'+safe(n.unit.id)+'">Open chapter</button></div>':'<div class="eyebrow">Next best action</div><h3>All checklist topics marked complete</h3><p>Use the revision queue and timed tests to maintain recall.</p>';
+ const due=overdueRows();$('attentionList').innerHTML=due.length?due.slice(0,5).map(r=>'<div class="revisionitem"><div><b>'+safe(r.title)+'</b><small>'+safe(r.unit.subject)+' · '+safe(r.unit.title)+' · '+(r.state.nextRevision?'Due '+r.state.nextRevision:'Marked needs revision')+'</small></div><button class="iconbtn" data-start="'+safe(r.id)+'">Review</button></div>').join(''):'<div class="empty">No overdue revision items. Your next best topic is shown beside this panel.</div>';
+ const budget=Math.max(0,Math.ceil((new Date(getCfg().planningDate+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000))*getCfg().hoursPerDay;$('budgetDisplay').textContent=budget.toFixed(0)+' h available';}
+function makeUnitCard(u,rows){
+ const stat=rows.length?Math.round(rows.filter(r=>statusOf(r)==='completed').length/rows.length*100):0;
+ const band=tier(u);const marks=(u.trendAvg*4).toFixed(1);
+ return '<article class="unit" id="unit-'+safe(u.id)+'"><div class="unithead"><div><div class="chips"><span class="chip official">NTA official</span><span class="chip '+tierClass(band)+'">'+tierLabel(band)+'</span><span class="chip">'+safe(u.difficulty)+'</span></div><h3 style="margin-top:7px">'+safe(u.title)+'</h3><p>'+safe(u.subject)+' · '+u.topics.length+' official topic prompts · '+u.hours+' h estimated · '+u.trendAvg.toFixed(1)+' q/paper sample avg (~'+marks+' marks-equivalent)</p><div class="track"><i style="width:'+stat+'%"></i></div><span class="tiny">'+rows.filter(r=>statusOf(r)==='completed').length+'/'+rows.length+' topics complete · Source: '+safe(u.trendSample||'April 2026 sample')+' · Confidence: low–medium</span><p class="tiny">Why this priority: '+safe(priorityText(u))+'. All official topics remain in the complete plan; no fixed question count is promised.</p></div><div class="unitbuttons"><button class="iconbtn" data-unit-toggle="'+safe(u.id)+'">Open topics</button><button class="iconbtn" data-unit-add="'+safe(u.id)+'">+ Topic</button></div></div><div class="unitdetails hidden" id="details-'+safe(u.id)+'">'+rows.map(r=>topicMarkup(r)).join('')+'</div></article>';
+}
+function topicMarkup(r){
+ const s=statusOf(r),meta=r.state;return '<div class="topicrow" data-topic-row="'+safe(r.id)+'"><div><strong>'+safe(r.title)+'</strong><small>'+safe(r.unit.subject)+' · '+safe(r.unit.title)+' · '+r.hours.toFixed(1)+' h · '+safe(r.difficulty)+' · ROI '+r.roi.toFixed(2)+'</small></div><select aria-label="Status for '+safe(r.title)+'" data-status="'+safe(r.id)+'"><option value="not-started" '+(s==='not-started'?'selected':'')+'>Not started</option><option value="in-progress" '+(s==='in-progress'?'selected':'')+'>In progress</option><option value="completed" '+(s==='completed'?'selected':'')+'>Completed</option><option value="revision" '+(s==='revision'?'selected':'')+'>Needs revision</option></select><div class="tiny difficulty">'+safe(r.unit.trendAvg.toFixed(1))+' q/paper<br>~'+(r.unit.trendAvg*4).toFixed(1)+' marks avg</div><div class="topicops"><button class="iconbtn" data-log="'+safe(r.id)+'">Study log</button><button class="iconbtn" data-edit="'+safe(r.id)+'">Edit</button></div></div><div class="topiclog hidden" id="log-'+safe(r.id)+'"><div class="field"><label>Notes / error log</label><textarea data-meta="'+safe(r.id)+'" data-key="notes" placeholder="What did you revise? What went wrong?">'+safe(meta.notes||'')+'</textarea></div><div class="field"><label>Practice questions attempted</label><input type="number" min="0" max="99999" data-meta="'+safe(r.id)+'" data-key="practiceDone" value="'+safe(meta.practiceDone??0)+'"></div><div class="field"><label>Wrong / guessed questions</label><input type="number" min="0" max="99999" data-meta="'+safe(r.id)+'" data-key="practiceWrong" value="'+safe(meta.practiceWrong??0)+'"></div><div class="field"><label>Next revision date</label><input type="date" data-meta="'+safe(r.id)+'" data-key="nextRevision" value="'+safe(meta.nextRevision||'')+'"></div></div>';
+}
+function renderSyllabus(){
+ if(!DATA)return;const q=$('search').value.trim().toLowerCase(),sub=$('fSubject').value,prio=$('fPriority').value,st=$('fStatus').value,diff=$('fDifficulty').value,sort=$('fSort').value;
+ const units=getUnits().filter(u=>sub==='all'||u.subject===sub).map(u=>({u,rows:allTopicRecords().filter(r=>r.unit.id===u.id)})).map(x=>({...x,rows:x.rows.filter(r=>(!q||r.title.toLowerCase().includes(q)||r.unit.title.toLowerCase().includes(q)||(r.state.notes||'').toLowerCase().includes(q))&&(prio==='all'||r.priority===prio)&&(st==='all'||statusOf(r)===st)&&(diff==='all'||r.difficulty===diff))})).filter(x=>x.rows.length);
+ units.forEach(x=>x.rows.sort((a,b)=>sort==='time'?a.hours-b.hours:sort==='marks'?b.marks-a.marks:sort==='difficulty'?({Easy:1,Medium:2,Hard:3}[a.difficulty]-({Easy:1,Medium:2,Hard:3}[b.difficulty])):sort==='name'?a.title.localeCompare(b.title):sort==='status'?statusOf(a).localeCompare(statusOf(b)):b.roi-a.roi));
+ units.sort((a,b)=>sort==='name'?a.u.title.localeCompare(b.u.title):sort==='time'?a.u.hours-b.u.hours:sort==='marks'?b.u.trendAvg-a.u.trendAvg:sort==='difficulty'?({Easy:1,Medium:2,Hard:3}[a.u.difficulty]-({Easy:1,Medium:2,Hard:3}[b.u.difficulty])):sort==='status'?a.rows.length-b.rows.length:b.u.trendAvg-a.u.trendAvg);
+ $('syllabusList').innerHTML=units.length?units.map(x=>makeUnitCard(x.u,x.rows)).join(''):'<div class="empty">No topics match these filters. Reset filters or add a custom topic.</div>';
+}
+function generatePlan(){
+ const mode=$('planMode').value,hpd=Number($('planHours').value)||getCfg().hoursPerDay,date=$('planDate').value||getCfg().planningDate,days=Math.max(1,Math.ceil((new Date(date+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000)),budget=hpd*days,subjMode=$('planSubject').value;
+ let cands=allTopicRecords().filter(r=>statusOf(r)!=='completed');
+ if(mode==='minimum')cands=cands.filter(r=>['high','frequent'].includes(r.priority));
+ cands.sort((a,b)=>b.roi-a.roi);
+ if(subjMode==='weakest'){const ss=['Mathematics','Physics','Chemistry'].map(s=>({s,p:calcStats(s).progress})).sort((a,b)=>a.p-b.p);const rank=new Map(ss.map((x,i)=>[x.s,3-i]));cands.sort((a,b)=>(b.roi+rank.get(b.unit.subject)*.7)-(a.roi+rank.get(a.unit.subject)*.7))}
+ const chosen=[];let used=0;const subUsed={Mathematics:0,Physics:0,Chemistry:0};
+ for(const r of cands){if(used+r.hours>budget)continue;if(subjMode==='balanced'&&subUsed[r.unit.subject]>used/3+5)continue;chosen.push(r);used+=r.hours;subUsed[r.unit.subject]+=r.hours}
+ PLAN=chosen;$('planBudgetLabel').textContent=days+' days × '+hpd+' hours = '+budget.toFixed(1)+' available hours';
+ $('planSummary').innerHTML=[['Topics selected',chosen.length+' / '+cands.length],['Estimated time',used.toFixed(1)+' h'],['Time budget left',Math.max(0,budget-used).toFixed(1)+' h'],['Selected coverage',cands.length?Math.round(chosen.length/cands.length*100)+'%':'0%']].map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ $('planList').innerHTML=chosen.length?chosen.map((r,i)=>'<div class="planitem"><span class="num">'+(i+1)+'</span><div><b>'+safe(r.unit.subject)+' · '+safe(r.unit.title)+'</b><p>'+safe(r.title)+' · '+r.hours.toFixed(1)+' h · '+safe(priorityText(r.unit))+'</p></div><span class="chip '+tierClass(r.priority)+'">'+tierLabel(r.priority)+'</span></div>').join(''):'<div class="empty">No topics fit this budget and filter. Increase available hours or choose a wider plan mode. Do not interpret this as syllabus deletion.</div>';
+}
+function postponeData(){const list=[
+["L'Hôpital's rule as a named method","Not explicitly listed as a standalone NTA 2027 method. Use prescribed limit techniques first."],
+["Scalar triple product as a separate topic","The official vector unit names scalar and vector products. Treat other extensions as optional enrichment."],
+["Equations of planes as a separate unit","The official 3D syllabus specifies points, lines and skew-line shortest distance; planes are not separately named."],
+["Bell numbers / advanced derangements","Not named in the official P&C syllabus; prioritise fundamental counting, permutations and combinations."],
+["Doppler effect and advanced wave add-ons","Not listed in the official JEE Main 2027 oscillations/waves unit; optional for other syllabi."],
+["Carnot-cycle efficiency formula drills","The official Physics thermodynamics unit lists zeroth/first/second laws and isothermal/adiabatic processes; detailed Carnot-engine calculations are not separately named."],
+["Environmental Chemistry, Surface Chemistry, Polymers, Chemistry in Everyday Life","These older chapter labels are not standalone units in the official 2027 Paper 1 Chemistry syllabus."]
+];$('postponeList').innerHTML=list.map(x=>'<div class="revisionitem"><div><b>'+safe(x[0])+'</b><small>'+safe(x[1])+'</small></div><span class="chip low">Postpone / optional</span></div>').join('')}
+function getTestStats(t){let score=0,correct=0,wrong=0,skipped=0,complete=0;Object.values(t.subjects).forEach(v=>{const c=Number(v.correct)||0,w=Number(v.wrong)||0,s=Number(v.skipped)||0;correct+=c;wrong+=w;skipped+=s;score+=4*c-w;if(v.correct!==''||v.wrong!==''||v.skipped!=='')complete++});return{score,correct,wrong,skipped,complete}}
+function testMarkup(t,i){const stats=getTestStats(t);return '<article class="testrow"><div class="testhead"><b>'+safe(t.name)+'</b><span class="chip">'+(stats.complete===3?stats.score+' / 300':'Not fully logged')+'</span></div><div class="field" style="max-width:220px;margin-top:8px"><label>Test date</label><input type="date" data-test="'+i+'" data-key="date" value="'+safe(t.date||'')+'"></div><div class="testfields">'+['Mathematics','Physics','Chemistry'].map(s=>'<div style="grid-column:span 4;color:var(--cyan);font-size:10px;font-weight:800;margin-top:5px">'+s+'</div>'+[['correct','Correct'],['wrong','Wrong'],['skipped','Skipped']].map(([k,l])=>'<label>'+l+'<input type="number" min="0" max="25" step="1" data-test="'+i+'" data-subject="'+s+'" data-key="'+k+'" value="'+safe(t.subjects[s][k])+'" placeholder="0"></label>').join('')).join('')+'</div><div class="testsummary">Correct <b>'+stats.correct+'</b> · Wrong <b>'+stats.wrong+'</b> · Skipped <b>'+stats.skipped+'</b> · Marking: +4 / −1 / 0</div><textarea data-test="'+i+'" data-key="notes" placeholder="Test analysis: weak chapters, time-management issue, avoidable errors…">'+safe(t.notes||'')+'</textarea></article>'}
+function renderTests(){
+ const tests=STATE.tests||[],done=tests.filter(t=>getTestStats(t).complete===3),agg={Mathematics:0,Physics:0,Chemistry:0};
+ let sum=0,c=0,w=0,s=0;done.forEach(t=>{const x=getTestStats(t);sum+=x.score;c+=x.correct;w+=x.wrong;s+=x.skipped;Object.keys(agg).forEach(sub=>agg[sub]+=4*(Number(t.subjects[sub].correct)||0)-(Number(t.subjects[sub].wrong)||0))});
+ $('testStats').innerHTML=[['Fully logged tests',done.length+'/10'],['Average total score',done.length?(sum/done.length).toFixed(1)+'/300':'—'],['Correct / wrong',c+' / '+w],['Skipped',s]].map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ const weakest=done.length?Object.entries(agg).sort((a,b)=>a[1]-b[1])[0][0]:null;
+ $('testAnalysis').className=done.length?'notice':'empty';$('testAnalysis').innerHTML=done.length?'Across '+done.length+' fully logged MTG tests, the lowest accumulated subject score is <b>'+weakest+'</b>. Use its topic-level needs-revision flags and test notes to create the next study block. These are your recorded results, not an inferred ability score.':'Log at least one complete test (correct, wrong and skipped counts for each subject) to generate subject-wise analysis.';
+ $('testList').innerHTML=tests.map((t,i)=>testMarkup(t,i)).join('');
+}
+function renderRevision(){
+ const rows=overdueRows();$('revisionCount').textContent=rows.length+' due';
+ $('revisionList').innerHTML=rows.length?rows.sort((a,b)=>(a.state.nextRevision||'').localeCompare(b.state.nextRevision||'')).map(r=>'<div class="revisionitem"><div><b>'+safe(r.title)+'</b><small>'+safe(r.unit.subject)+' · '+safe(r.unit.title)+' · '+(r.state.nextRevision?'Next review '+r.state.nextRevision:'Needs revision now')+'</small></div><button class="iconbtn" data-review="'+safe(r.id)+'">Mark reviewed</button></div>').join(''):'<div class="empty">No due revisions. Add next-review dates to completed topics to build a spaced-revision queue.</div>';
+ renderTests();
+}
+function setSection(sec){ACTIVE=sec;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===sec));['dashboard','syllabus','planner','revision','settings'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==sec));if(sec==='dashboard')refreshDashboard();if(sec==='syllabus')renderSyllabus();if(sec==='planner'){generatePlan();postponeData()}if(sec==='revision')renderRevision();if(sec==='settings')fillSettings()}
+function setStatus(id,status){const row=allTopicRecords().find(r=>r.id===id);if(!row)return;STATE.topics[id]??={};STATE.topics[id].status=status;if(status==='completed'){STATE.topics[id].lastRevised=today();STATE.topics[id].nextRevision=STATE.topics[id].nextRevision||datePlus(today(),3)}if(status==='revision')STATE.topics[id].nextRevision=today();persist();refreshCurrent()}
+function refreshCurrent(){if(ACTIVE==='dashboard')refreshDashboard();if(ACTIVE==='syllabus')renderSyllabus();if(ACTIVE==='planner')generatePlan();if(ACTIVE==='revision')renderRevision()}
+function openTopicModal(id=null,unitId=null){
+ const form=$('topicForm'),select=$('topicUnit');select.innerHTML=getUnits().map(u=>'<option value="'+u.id+'">'+safe(u.subject)+' — '+safe(u.title)+'</option>').join('');
+ $('topicModalTitle').textContent=id?'Edit topic':'Add a custom topic';form.dataset.editing=id||'';form.dataset.customUnit=unitId||'';
+ const r=id?allTopicRecords().find(x=>x.id===id):null;const unit=r?.unit||getUnits().find(x=>x.id===unitId)||getUnits()[0];
+ select.value=unit.id;$('topicTitle').value=r?.title||'';$('topicDifficulty').value=r?.difficulty||'Medium';$('topicMinutes').value=Math.round((r?.hours||.75)*60);$('topicReason').value=r?.state.reason||'';
+ $('topicModal').classList.remove('hidden');$('topicTitle').focus();
+}
+function closeTopicModal(){$('topicModal').classList.add('hidden')}
+function saveTopicForm(e){
+ e.preventDefault();const id=$('topicForm').dataset.editing,unitId=$('topicUnit').value,title=$('topicTitle').value.trim(),hours=Number($('topicMinutes').value)/60,difficulty=$('topicDifficulty').value,reason=$('topicReason').value.trim();if(!title||hours<=0||hours>10)return alert('Enter a topic name and an estimate between 10 and 600 minutes');
+ if(id){STATE.topics[id]??={};Object.assign(STATE.topics[id],{title,hours,difficulty,reason})}
+ else{const customId='custom-'+Date.now();STATE.customTopics.push({id:customId,unitId,title,hours,difficulty,reason})}
+ persist();closeTopicModal();refreshCurrent();
+}
+function fillSettings(){const c=getCfg();$('cfgName').value=c.name;$('cfgTarget').value=c.target;$('cfgBaseline').value=c.baseline;$('cfgHours').value=c.hoursPerDay;$('cfgDate').value=c.planningDate;$('planHours').value=c.hoursPerDay;$('planDate').value=c.planningDate}
+function saveConfigFromForm(){
+ const name=$('cfgName').value.trim()||'Shakti',target=Number($('cfgTarget').value),baseline=Number($('cfgBaseline').value),hours=Number($('cfgHours').value),date=$('cfgDate').value;
+ if(!Number.isFinite(target)||target<0||target>300||!Number.isFinite(baseline)||baseline<0||baseline>300||!Number.isFinite(hours)||hours<.5||hours>16||!date){$('settingsMessage').textContent='Check the values: score 0–300, 0.5–16 hours/day and a valid date.';return}
+ STATE.config={name,target,baseline,hoursPerDay:hours,planningDate:date};persist();$('settingsMessage').textContent='Configuration saved.';$('welcomeLine').textContent='Welcome, '+name+'. Your official JEE Main 2027 syllabus is tracked topic by topic.';refreshDashboard();$('planHours').value=hours;$('planDate').value=date;
+}
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'Shakti JEE Command Centre',version:1,exportedAt:new Date().toISOString(),state:STATE},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shakti-jee-tracker-backup.json';a.click();URL.revokeObjectURL(a.href)}
+async function importBackup(file){try{const text=await file.text(),x=JSON.parse(text),incoming=x.state||x;if(incoming.version!==1||!incoming.config||!incoming.topics||!Array.isArray(incoming.tests))throw Error('This file is not a compatible tracker backup.');STATE={...incoming,customTopics:Array.isArray(incoming.customTopics)?incoming.customTopics:[]};persist();renderAll();alert('Backup imported.')}catch(e){alert('Import failed: '+e.message)}}
+function resetProgress(){if(!confirm('Reset all topic statuses, notes, custom topics and MTG records? This cannot be undone unless you exported a backup.'))return;localStorage.removeItem(STORE_KEY);STATE=loadState();renderAll()}
+function renderAll(){refreshDashboard();renderSyllabus();fillSettings();renderRevision();postponeData()}
+function handleTopicChange(el){const id=el.dataset.meta,key=el.dataset.key;STATE.topics[id]??={};const val=el.type==='number'?Math.max(0,Number(el.value)||0):el.value;STATE.topics[id][key]=val;if(key==='practiceWrong'&&Number(val)>Number(STATE.topics[id].practiceDone||0)){$(el.id||'').value=STATE.topics[id][key];}persist();if(key==='practiceDone'||key==='practiceWrong')refreshDashboard()}
+function handleTestChange(el){const i=Number(el.dataset.test),key=el.dataset.key,t=STATE.tests[i];if(!t)return;const val=el.type==='number'?el.value.trim():el.value;if(el.dataset.subject){const sub=el.dataset.subject,v=val===''?'':Number(val);if(v!==''&&(!Number.isInteger(v)||v<0||v>25)){alert('Each subject has 25 questions. Enter a whole number from 0 to 25.');el.value='';return}t.subjects[sub][key]=v;const x=t.subjects[sub],total=['correct','wrong','skipped'].reduce((a,k)=>a+(Number(x[k])||0),0);if(total>25){alert('Correct + wrong + skipped cannot exceed 25 for '+sub+'.');t.subjects[sub][key]='';el.value='';}}else t[key]=val;persist();renderTestsKeepFocus(el)}
+function renderTestsKeepFocus(){renderTests()}
+function initEvents(){
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setSection(b.dataset.section)));
+ document.body.addEventListener('click',e=>{
+  const goto=e.target.closest('[data-goto]');if(goto){setSection(goto.dataset.goto);return}
+  const st=e.target.closest('[data-start]');if(st){setStatus(st.dataset.start,'in-progress');setSection('syllabus');return}
+  const open=e.target.closest('[data-open-unit]');if(open){setSection('syllabus');setTimeout(()=>{$('details-'+open.dataset.openUnit)?.classList.remove('hidden');$('unit-'+open.dataset.openUnit)?.scrollIntoView({behavior:'smooth',block:'center'})},50);return}
+  const toggle=e.target.closest('[data-unit-toggle]');if(toggle){$('details-'+toggle.dataset.unitToggle)?.classList.toggle('hidden');toggle.textContent=$('details-'+toggle.dataset.unitToggle).classList.contains('hidden')?'Open topics':'Hide topics';return}
+  const log=e.target.closest('[data-log]');if(log){$('log-'+log.dataset.log)?.classList.toggle('hidden');return}
+  const edit=e.target.closest('[data-edit]');if(edit){openTopicModal(edit.dataset.edit);return}
+  const add=e.target.closest('[data-unit-add]');if(add){openTopicModal(null,add.dataset.unitAdd);return}
+  const review=e.target.closest('[data-review]');if(review){setStatus(review.dataset.review,'completed');STATE.topics[review.dataset.review].lastRevised=today();STATE.topics[review.dataset.review].nextRevision=datePlus(today(),7);persist();renderRevision();return}
+ });
+ document.body.addEventListener('change',e=>{
+  const status=e.target.closest('[data-status]');if(status){setStatus(status.dataset.status,status.value);return}
+  const meta=e.target.closest('[data-meta]');if(meta){handleTopicChange(meta);return}
+  const test=e.target.closest('[data-test]');if(test){handleTestChange(test);return}
+ });
+ ['search','fSubject','fPriority','fStatus','fDifficulty','fSort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderSyllabus));
+ $('resetFilters').addEventListener('click',()=>{['search'].forEach(id=>$(id).value='');['fSubject','fPriority','fStatus','fDifficulty'].forEach(id=>$(id).value='all');$('fSort').value='roi';renderSyllabus()});
+ $('addTopicBtn').addEventListener('click',()=>openTopicModal());
+ $('cancelTopic').addEventListener('click',closeTopicModal);$('topicForm').addEventListener('submit',saveTopicForm);$('topicModal').addEventListener('click',e=>{if(e.target===$('topicModal'))closeTopicModal()});
+ $('generatePlan').addEventListener('click',generatePlan);$('printPlan').addEventListener('click',()=>window.print());
+ $('settingsTop').addEventListener('click',()=>setSection('settings'));$('saveSettings').addEventListener('click',saveConfigFromForm);
+ $('exportBtn').addEventListener('click',exportBackup);$('exportBtn2').addEventListener('click',exportBackup);
+ $('importFile').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''});$('importFile2').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''});
+ $('resetData').addEventListener('click',resetProgress);
+ $('planHours').addEventListener('change',()=>{const v=Number($('planHours').value);if(v>=.5&&v<=16){STATE.config.hoursPerDay=v;persist()}});
+ $('planDate').addEventListener('change',()=>{if($('planDate').value){STATE.config.planningDate=$('planDate').value;persist()}});
+}
+async function boot(){
+ try{const res=await fetch('./syllabus-2027.json',{cache:'no-store'});if(!res.ok)throw Error('Syllabus data request failed ('+res.status+').');DATA=await res.json();if(!DATA.units||DATA.units.length!==54)throw Error('The syllabus file did not contain the expected 54 official units.');const counts=['Mathematics','Physics','Chemistry'].map(s=>DATA.units.filter(u=>u.subject===s).length);if(counts.join(',')!=='14,20,20')throw Error('Syllabus validation failed: expected 14 Maths, 20 Physics and 20 Chemistry units.');$('appContent').classList.remove('hidden');initEvents();renderAll();setSection('dashboard')}
+ catch(e){$('loadError').classList.remove('hidden');$('loadError').innerHTML='<b>Could not load the official syllabus data.</b><br>'+safe(e.message)+'<br>Open this website through GitHub Pages or a local HTTP server, then reload. Do not use file:// for this JSON-powered page.'}
+}
+boot();
+</script>
+</body>
+</html>
