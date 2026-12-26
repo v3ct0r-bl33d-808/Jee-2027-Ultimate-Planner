@@ -50,6 +50,8 @@ for (const mode of ["minimum", "balanced", "complete"]) {
 assert.ok(hub.includes("function openTopicModal"), "Topic creation/editing flow missing");
 assert.ok(hub.includes("function generatePlan"), "Study-plan generation missing");
 assert.ok(hub.includes("function renderRevision"), "Revision queue missing");
+assert.ok(hub.includes("Prerequisites:</b>"), "Prerequisites must be visible on chapter cards");
+assert.ok(hub.includes("historical marks-equivalent, not a prediction"), "Trend-derived marks must be clearly labelled as estimates");
 assert.ok(hub.includes("length:10"), "Ten-test record structure missing");
 assert.ok(hub.includes("exportBackup") && hub.includes("importBackup"), "Backup import/export missing");
 assert.ok(hub.includes("Shakti's JEE Main 2027 Command Centre"), "Personalised dashboard title missing");
