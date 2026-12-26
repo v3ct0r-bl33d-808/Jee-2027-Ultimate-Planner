@@ -9,6 +9,7 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const syllabus = JSON.parse(read("syllabus-2027.json"));
 const hub = read("study-hub.html");
 const home = read("index.html");
+const roadmap = read("roadmap.html");
 const readme = read("README.md");
 
 assert.equal(syllabus.exam, "JEE Main 2027 Paper 1 (B.E./B.Tech.)");
@@ -59,6 +60,8 @@ assert.ok(hub.includes("Shakti's JEE Main 2027 Command Centre"), "Personalised d
 
 assert.ok(home.includes('src="./study-hub.html"'), "Main homepage must embed the new study hub");
 assert.ok(home.includes('id="nav-study"'), "Main navigation must expose the study hub");
+assert.ok(hub.includes('href="./index.html" target="_top"'), "Study hub return link must escape the homepage iframe");
+assert.ok(roadmap.includes('href="./study-hub.html" target="_top"'), "Roadmap link to study hub must navigate at top level");
 for (const id of ["view-syllabus", "view-tests", "view-analytics", "view-predictor", "view-news", "view-roadmap"]) {
   assert.ok(home.includes(`id="${id}"`), `Existing dashboard view was removed: ${id}`);
 }
