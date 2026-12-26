@@ -30,9 +30,10 @@ for (const unit of syllabus.units) {
 }
 
 // Parse the app's inline JavaScript without requiring browser globals.
-const scriptMatch = hub.match(/<script>([\\s\\S]*?)<\\/script>/);
-assert.ok(scriptMatch, "Study hub must contain its app script");
-new vm.Script(scriptMatch[1], { filename: "study-hub.html" });
+const scriptStart = hub.indexOf("<script>");
+const scriptEnd = hub.indexOf("</script>", scriptStart);
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, "Study hub must contain its app script");
+new vm.Script(hub.slice(scriptStart + 8, scriptEnd), { filename: "study-hub.html" });
 
 for (const id of ["view-dashboard", "view-syllabus", "view-planner", "view-revision", "view-settings"]) {
   assert.ok(hub.includes(`id="${id}"`), `Missing app section: ${id}`);
