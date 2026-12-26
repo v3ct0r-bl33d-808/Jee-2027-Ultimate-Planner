@@ -24,11 +24,14 @@
         "Functions: one-one, into and onto; composition of functions"
       ],
       "trendAvg": 1.7,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M02",
@@ -42,11 +45,14 @@
         "Relations between roots and coefficients; form an equation from given roots"
       ],
       "trendAvg": 2.2,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M03",
@@ -61,11 +67,14 @@
         "Consistency and solution of simultaneous linear equations in two or three variables using matrices"
       ],
       "trendAvg": 1.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M04",
@@ -79,13 +88,16 @@
         "Simple applications of permutations and combinations"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 5,
       "prereq": [
         "M01"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M05",
@@ -98,13 +110,16 @@
         "Simple applications of binomial expansion"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
       "prereq": [
         "M02"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M06",
@@ -118,11 +133,14 @@
         "Relationship between A.M. and G.M."
       ],
       "trendAvg": 1.8,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M07",
@@ -138,13 +156,16 @@
         "Applications: rate of change, increasing/decreasing functions, maxima and minima of one-variable functions"
       ],
       "trendAvg": 2,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 10,
       "prereq": [
         "M01"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M08",
@@ -160,13 +181,16 @@
         "Areas of regions bounded by simple curves in standard forms"
       ],
       "trendAvg": 2.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 10,
       "prereq": [
         "M07"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M09",
@@ -180,13 +204,16 @@
         "Linear differential equations of the prescribed first-order form"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
       "prereq": [
         "M07"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M10",
@@ -202,13 +229,16 @@
         "Conic sections: standard forms of parabola, ellipse and hyperbola"
       ],
       "trendAvg": 3.7,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 12,
       "prereq": [
         "M02"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M11",
@@ -223,14 +253,17 @@
         "Skew lines and shortest distance between them with its equation"
       ],
       "trendAvg": 1.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 7,
       "prereq": [
         "M10",
         "M12"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M12",
@@ -244,11 +277,14 @@
         "Vector product and its applications"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M13",
@@ -264,11 +300,14 @@
         "Probability distribution of a random variable"
       ],
       "trendAvg": 2.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 7,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "M14",
@@ -280,11 +319,14 @@
         "Inverse trigonometric functions and their properties"
       ],
       "trendAvg": 1.3,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P01",
@@ -298,11 +340,14 @@
         "Dimensions of physical quantities; dimensional analysis and applications"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 7,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P02",
@@ -318,11 +363,14 @@
         "Uniform circular motion"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 6,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P03",
@@ -337,13 +385,16 @@
         "Dynamics of uniform circular motion; centripetal force, level and banked roads"
       ],
       "trendAvg": 1.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
       "prereq": [
         "P02"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P04",
@@ -359,14 +410,17 @@
         "Elastic and inelastic collisions in one and two dimensions"
       ],
       "trendAvg": 0.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
       "prereq": [
         "P02",
         "P03"
-      ]
+      ],
+      "trendAppeared": 4,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P05",
@@ -383,14 +437,17 @@
         "Comparison of linear and rotational motions"
       ],
       "trendAvg": 0.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 9,
       "prereq": [
         "P03",
         "P04"
-      ]
+      ],
+      "trendAppeared": 6,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P06",
@@ -406,13 +463,16 @@
         "Satellites: orbital velocity, time period and energy"
       ],
       "trendAvg": 0.6,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
       "prereq": [
         "P04"
-      ]
+      ],
+      "trendAppeared": 5,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P07",
@@ -429,11 +489,14 @@
         "Heat transfer by conduction, convection and radiation"
       ],
       "trendAvg": 2.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 9,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P08",
@@ -448,13 +511,16 @@
         "Second law; reversible and irreversible processes"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
       "prereq": [
         "P07"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P09",
@@ -470,13 +536,16 @@
         "Mean free path and Avogadro's number"
       ],
       "trendAvg": 0.7,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
       "prereq": [
         "P08"
-      ]
+      ],
+      "trendAppeared": 6,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P10",
@@ -494,11 +563,14 @@
         "Fundamental mode, harmonics and beats"
       ],
       "trendAvg": 1.2,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 7,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P11",
@@ -517,13 +589,16 @@
         "Energy stored in a capacitor"
       ],
       "trendAvg": 1.7,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 9,
       "prereq": [
         "P01"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P12",
@@ -541,13 +616,16 @@
         "Wheatstone bridge and metre bridge"
       ],
       "trendAvg": 1.2,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 7,
       "prereq": [
         "P11"
-      ]
+      ],
+      "trendAppeared": 7,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P13",
@@ -564,14 +642,17 @@
         "Dia-, para- and ferromagnetic substances and temperature effects"
       ],
       "trendAvg": 1.6,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 8,
       "prereq": [
         "P11",
         "P12"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P14",
@@ -587,13 +668,16 @@
         "AC generator and transformer"
       ],
       "trendAvg": 1.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 7,
       "prereq": [
         "P13"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P15",
@@ -607,13 +691,16 @@
         "Applications of electromagnetic waves"
       ],
       "trendAvg": 0.8,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 3,
       "prereq": [
         "P11"
-      ]
+      ],
+      "trendAppeared": 7,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P16",
@@ -632,13 +719,16 @@
         "Polarization, plane-polarized light, Brewster's law and Polaroid applications"
       ],
       "trendAvg": 3.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 10,
       "prereq": [
         "P01"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P17",
@@ -652,13 +742,16 @@
         "Matter waves and de Broglie relation"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
       "prereq": [
         "P01"
-      ]
+      ],
+      "trendAppeared": 7,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P18",
@@ -673,13 +766,16 @@
         "Nuclear fission and fusion"
       ],
       "trendAvg": 1.2,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
       "prereq": [
         "P17"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P19",
@@ -694,11 +790,14 @@
         "Logic gates: OR, AND, NOT, NAND and NOR"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "P20",
@@ -726,11 +825,14 @@
         "Identify diode, LED, resistor and capacitor from a mixed collection"
       ],
       "trendAvg": 0.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 4,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C01",
@@ -745,11 +847,14 @@
         "Chemical equations and stoichiometry"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C02",
@@ -767,11 +872,14 @@
         "Aufbau, Pauli and Hund rules; electronic configuration and extra stability"
       ],
       "trendAvg": 1.3,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C03",
@@ -789,11 +897,14 @@
         "Elementary metallic bonding and hydrogen bonding with applications"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 8,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C04",
@@ -809,11 +920,14 @@
         "Standard Gibbs energy change and equilibrium constant"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C05",
@@ -829,11 +943,14 @@
         "Abnormal molar mass and van't Hoff factor"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C06",
@@ -852,11 +969,14 @@
         "Solubility of sparingly soluble salts, Ksp and buffer solutions"
       ],
       "trendAvg": 2.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 9,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C07",
@@ -873,11 +993,14 @@
         "Dry cell, lead accumulator and fuel cells"
       ],
       "trendAvg": 1.1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 7,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C08",
@@ -893,11 +1016,14 @@
         "Collision theory of bimolecular gaseous reactions (no derivation)"
       ],
       "trendAvg": 1.3,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C09",
@@ -911,11 +1037,14 @@
         "Valence, oxidation states and chemical reactivity"
       ],
       "trendAvg": 0.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C10",
@@ -928,11 +1057,14 @@
         "Unique behaviour of the first element in each group"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C11",
@@ -949,11 +1081,14 @@
         "Actinoids: electronic configuration and oxidation states"
       ],
       "trendAvg": 1.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C12",
@@ -970,11 +1105,14 @@
         "Importance in qualitative analysis, metal extraction and biological systems"
       ],
       "trendAvg": 1.6,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 6,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C13",
@@ -988,11 +1126,14 @@
         "Empirical/molecular formula calculations and organic quantitative-analysis numericals"
       ],
       "trendAvg": 1,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C14",
@@ -1010,11 +1151,14 @@
         "Substitution, addition, elimination and rearrangement reactions"
       ],
       "trendAvg": 1.3,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 8,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C15",
@@ -1030,11 +1174,14 @@
         "Friedel-Crafts alkylation/acylation and directive influence in monosubstituted benzene"
       ],
       "trendAvg": 1.4,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 7,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C16",
@@ -1048,13 +1195,16 @@
         "Uses and environmental effects of chloroform, iodoform, freons and DDT"
       ],
       "trendAvg": 0.8,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 4,
       "prereq": [
         "C14"
-      ]
+      ],
+      "trendAppeared": 6,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C17",
@@ -1072,13 +1222,16 @@
         "Carboxylic-acid acidity and factors affecting it"
       ],
       "trendAvg": 1.7,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Hard",
       "hours": 8,
       "prereq": [
         "C14"
-      ]
+      ],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C18",
@@ -1092,13 +1245,16 @@
         "Diazonium salts and importance in synthetic organic chemistry"
       ],
       "trendAvg": 1.6,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Medium",
       "hours": 5,
       "prereq": [
         "C14"
-      ]
+      ],
+      "trendAppeared": 9,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C19",
@@ -1114,11 +1270,14 @@
         "Hormones: general introduction"
       ],
       "trendAvg": 1.3,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 4,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 8,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     },
     {
       "id": "C20",
@@ -1138,11 +1297,14 @@
         "Kinetic study of iodide ions with hydrogen peroxide at room temperature"
       ],
       "trendAvg": 0.9,
-      "trendSource": "TestGuru analysis of 9 April 2026 JEE Main shifts",
+      "trendSource": "TestGuru third-party chapter classification · 9 April 2026 shifts",
       "trendSample": "9 shifts · April 2026 session only",
       "difficulty": "Easy",
       "hours": 5,
-      "prereq": []
+      "prereq": [],
+      "trendAppeared": 6,
+      "trendTotal": 9,
+      "trendConfidence": "Low–medium"
     }
   ]
 }
