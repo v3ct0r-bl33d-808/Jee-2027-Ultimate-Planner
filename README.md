@@ -43,7 +43,7 @@ These bands are descriptive planning labels, not official NTA weightage and not 
 - Test entry is validated against 25 questions per subject.
 
 ### Existing dashboard preserved
-- Original syllabus highlight page (now explicitly labelled a legacy reference; its old weightage labels are unverified).
+- Chapter Highlights page (an additional revision reference; its practice labels and historical weightage labels are not official NTA classifications).
 - Mock/part tests, analytics, college predictor and news sections.
 - 37-day JNV roadmap, daily routine, roadmap milestones, mock tracker and Arihant PYQ/Prepometer section.
 
