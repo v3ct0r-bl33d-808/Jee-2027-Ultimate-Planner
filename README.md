@@ -33,6 +33,7 @@ These bands are descriptive planning labels, not official NTA weightage and not 
 
 ### Deleted-topic and PYQ risk audit
 - Separate, searchable 106-item comparison: 24 Mathematics, 32 Physics and 50 Chemistry topic-level items.
+- Adds a live evidence summary: 10 entries with 5+ recent mentions, 5 with 3–4, 21 with 1–2, 46 with zero keyword matches and 24 not reliably countable; subject-level breakdowns are calculated from the dataset at page load.
 - Shows earlier (2019–2023) and recent (2024–2026) keyword-mention counts, with an explicit distinction between repeated mentions, isolated mentions, zero keyword matches and items that could not be reliably counted.
 - The comparison is not a list of entire chapters newly deleted in 2027: the items are from a 2023-to-2026 syllabus comparison and were absent by the 2025 syllabus. The current 2027 NTA PDF was checked for retained overlap.
 - The PYQ counts are a third-party keyword scan of 110 earlier and 58 recent papers, not official NTA statistics or a manual expert classification of every question. A zero count is not a safe-skip guarantee; never sacrifice an explicit 2027 syllabus topic to study a removed item.
