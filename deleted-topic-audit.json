@@ -1,0 +1,983 @@
+{
+  "title": "JEE Main deleted-topic and PYQ risk audit",
+  "checked": "2026-12-28",
+  "exam": "JEE Main 2027 Paper 1 (B.E./B.Tech.)",
+  "comparison": "Topic-level items present in the 2023 Paper 1 syllabus comparison but not listed as standalone items in the 2026/2027 syllabus.",
+  "totals": {
+    "all": 106,
+    "Mathematics": 24,
+    "Physics": 32,
+    "Chemistry": 50
+  },
+  "pyqEvidence": {
+    "source": "Shiwam's Classes topic-by-topic deleted-syllabus comparison and question-bank keyword scan",
+    "url": "https://shiwamsclass.com/jee/main-deleted-topics/",
+    "periodRecent": "2024–2026",
+    "papersRecent": 58,
+    "periodEarlier": "2019–2023",
+    "papersEarlier": 110,
+    "method": "Counts are question-text keyword mentions in a third-party question bank, not an NTA statistic and not a manual expert adjudication of every paper. A question may touch more than one topic; missing keywords can undercount.",
+    "limitation": "The source does not establish the exact year each item was removed. It reports that the items were absent by the 2025 syllabus. Recent mentions are a risk signal, not proof that the topic is part of the current syllabus."
+  },
+  "officialSyllabus": {
+    "title": "NTA JEE Main 2027 Paper 1 syllabus",
+    "pageUrl": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+    "pdfUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf"
+  },
+  "records": [
+    {
+      "id": "D001",
+      "subject": "Mathematics",
+      "oldChapter": "Complex Numbers and Quadratic Equations",
+      "topic": "Square root of a complex number",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D002",
+      "subject": "Mathematics",
+      "oldChapter": "Complex Numbers and Quadratic Equations",
+      "topic": "Triangle inequality",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D003",
+      "subject": "Mathematics",
+      "oldChapter": "Matrices and Determinants",
+      "topic": "Properties of determinants",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D004",
+      "subject": "Mathematics",
+      "oldChapter": "Matrices and Determinants",
+      "topic": "Elementary transformations for inverse",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D005",
+      "subject": "Mathematics",
+      "oldChapter": "Mathematical Induction",
+      "topic": "Mathematical induction",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D006",
+      "subject": "Mathematics",
+      "oldChapter": "Binomial Theorem",
+      "topic": "Properties of binomial coefficients",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D007",
+      "subject": "Mathematics",
+      "oldChapter": "Sequence and Series",
+      "topic": "Sum to n terms of special series (n, n², n³)",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D008",
+      "subject": "Mathematics",
+      "oldChapter": "Sequence and Series",
+      "topic": "Arithmetico-geometric progression",
+      "count2019_23": 1,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D009",
+      "subject": "Mathematics",
+      "oldChapter": "Limit, Continuity and Differentiability",
+      "topic": "Rolle’s and Lagrange’s mean value theorems",
+      "count2019_23": 16,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D010",
+      "subject": "Mathematics",
+      "oldChapter": "Limit, Continuity and Differentiability",
+      "topic": "Tangents and normals",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D011",
+      "subject": "Mathematics",
+      "oldChapter": "Integral Calculus",
+      "topic": "Integral as a limit of a sum",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D012",
+      "subject": "Mathematics",
+      "oldChapter": "Differential Equations",
+      "topic": "Formation of differential equations",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D013",
+      "subject": "Mathematics",
+      "oldChapter": "Coordinate Geometry",
+      "topic": "Translation of axes",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D014",
+      "subject": "Mathematics",
+      "oldChapter": "Coordinate Geometry",
+      "topic": "Equations of internal and external bisectors of angles between two lines",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D015",
+      "subject": "Mathematics",
+      "oldChapter": "Coordinate Geometry",
+      "topic": "Family of lines through the intersection of two lines",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D016",
+      "subject": "Mathematics",
+      "oldChapter": "Coordinate Geometry",
+      "topic": "Condition for a line to be tangent to a circle; equation of tangent",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D017",
+      "subject": "Mathematics",
+      "oldChapter": "Coordinate Geometry",
+      "topic": "Condition for y = mx + c to be tangent to a conic; points of tangency",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D018",
+      "subject": "Mathematics",
+      "oldChapter": "Three-Dimensional Geometry",
+      "topic": "Equations of a line and a plane in different forms; line-plane intersection",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D019",
+      "subject": "Mathematics",
+      "oldChapter": "Three-Dimensional Geometry",
+      "topic": "Coplanar lines",
+      "count2019_23": 27,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D020",
+      "subject": "Mathematics",
+      "oldChapter": "Vector Algebra",
+      "topic": "Scalar and vector triple product",
+      "count2019_23": 1,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D021",
+      "subject": "Mathematics",
+      "oldChapter": "Statistics and Probability",
+      "topic": "Bernoulli trials and binomial distribution",
+      "count2019_23": 11,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D022",
+      "subject": "Mathematics",
+      "oldChapter": "Trigonometry",
+      "topic": "Trigonometric equations",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D023",
+      "subject": "Mathematics",
+      "oldChapter": "Trigonometry",
+      "topic": "Heights and distances",
+      "count2019_23": 17,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D024",
+      "subject": "Mathematics",
+      "oldChapter": "Mathematical Reasoning",
+      "topic": "Statements, logical operations, tautology, contradiction, converse and contrapositive",
+      "count2019_23": 48,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D025",
+      "subject": "Physics",
+      "oldChapter": "Physics and Measurement",
+      "topic": "Physics, technology and society",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D026",
+      "subject": "Physics",
+      "oldChapter": "Physics and Measurement",
+      "topic": "Accuracy and precision of measuring instruments",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D027",
+      "subject": "Physics",
+      "oldChapter": "Kinematics",
+      "topic": "Scalars and vectors; vector addition and subtraction; zero vector",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D028",
+      "subject": "Physics",
+      "oldChapter": "Kinematics",
+      "topic": "Scalar and vector products; unit vector; resolution of a vector",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D029",
+      "subject": "Physics",
+      "oldChapter": "Gravitation",
+      "topic": "Geostationary satellites",
+      "count2019_23": 1,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D030",
+      "subject": "Physics",
+      "oldChapter": "Properties of Solids and Liquids",
+      "topic": "Reynolds number",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D031",
+      "subject": "Physics",
+      "oldChapter": "Properties of Solids and Liquids",
+      "topic": "Newton’s law of cooling",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D032",
+      "subject": "Physics",
+      "oldChapter": "Thermodynamics",
+      "topic": "Carnot engine and its efficiency",
+      "count2019_23": 23,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D033",
+      "subject": "Physics",
+      "oldChapter": "Oscillations and Waves",
+      "topic": "Free, forced and damped oscillations; resonance",
+      "count2019_23": 24,
+      "count2024_26": 5,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D034",
+      "subject": "Physics",
+      "oldChapter": "Oscillations and Waves",
+      "topic": "Doppler effect in sound",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D035",
+      "subject": "Physics",
+      "oldChapter": "Current Electricity",
+      "topic": "Colour code for resistors",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D036",
+      "subject": "Physics",
+      "oldChapter": "Current Electricity",
+      "topic": "Potentiometer: principle and applications",
+      "count2019_23": 20,
+      "count2024_26": 5,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D037",
+      "subject": "Physics",
+      "oldChapter": "Magnetic Effects of Current and Magnetism",
+      "topic": "Cyclotron",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D038",
+      "subject": "Physics",
+      "oldChapter": "Magnetic Effects of Current and Magnetism",
+      "topic": "Earth’s magnetic field and magnetic elements",
+      "count2019_23": 12,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D039",
+      "subject": "Physics",
+      "oldChapter": "Magnetic Effects of Current and Magnetism",
+      "topic": "Magnetic susceptibility and permeability; hysteresis",
+      "count2019_23": 11,
+      "count2024_26": 4,
+      "evidence": "recurring"
+    },
+    {
+      "id": "D040",
+      "subject": "Physics",
+      "oldChapter": "Magnetic Effects of Current and Magnetism",
+      "topic": "Electromagnets and permanent magnets",
+      "count2019_23": 6,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D041",
+      "subject": "Physics",
+      "oldChapter": "Electromagnetic Induction and Alternating Currents",
+      "topic": "Quality factor",
+      "count2019_23": 7,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D042",
+      "subject": "Physics",
+      "oldChapter": "Optics",
+      "topic": "Dispersion of light by a prism",
+      "count2019_23": 3,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D043",
+      "subject": "Physics",
+      "oldChapter": "Optics",
+      "topic": "Resolving power of microscopes and astronomical telescopes",
+      "count2019_23": 5,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D044",
+      "subject": "Physics",
+      "oldChapter": "Dual Nature of Matter and Radiation",
+      "topic": "Davisson–Germer experiment",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D045",
+      "subject": "Physics",
+      "oldChapter": "Atoms and Nuclei",
+      "topic": "Isotopes, isobars and isotones",
+      "count2019_23": 11,
+      "count2024_26": 10,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D046",
+      "subject": "Physics",
+      "oldChapter": "Atoms and Nuclei",
+      "topic": "Radioactivity and radioactive decay law",
+      "count2019_23": 54,
+      "count2024_26": 6,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D047",
+      "subject": "Physics",
+      "oldChapter": "Electronic Devices",
+      "topic": "Junction transistor, transistor action and characteristics",
+      "count2019_23": 26,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D048",
+      "subject": "Physics",
+      "oldChapter": "Electronic Devices",
+      "topic": "Transistor as an amplifier and oscillator",
+      "count2019_23": 26,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D049",
+      "subject": "Physics",
+      "oldChapter": "Electronic Devices",
+      "topic": "Transistor as a switch",
+      "count2019_23": 26,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D050",
+      "subject": "Physics",
+      "oldChapter": "Communication Systems",
+      "topic": "Propagation of electromagnetic waves in the atmosphere; sky-wave and space-wave propagation",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D051",
+      "subject": "Physics",
+      "oldChapter": "Communication Systems",
+      "topic": "Need for modulation; amplitude modulation, frequency modulation and bandwidth",
+      "count2019_23": 33,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D052",
+      "subject": "Physics",
+      "oldChapter": "Communication Systems",
+      "topic": "Basic elements of a communication system (block diagram)",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D053",
+      "subject": "Physics",
+      "oldChapter": "Experimental Skills",
+      "topic": "Experiment: cooling curve",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D054",
+      "subject": "Physics",
+      "oldChapter": "Experimental Skills",
+      "topic": "Experiment: potentiometer (emf comparison and internal resistance)",
+      "count2019_23": 20,
+      "count2024_26": 5,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D055",
+      "subject": "Physics",
+      "oldChapter": "Experimental Skills",
+      "topic": "Experiment: characteristic curves of a transistor",
+      "count2019_23": 26,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D056",
+      "subject": "Physics",
+      "oldChapter": "Experimental Skills",
+      "topic": "Experiment: using a multimeter",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D057",
+      "subject": "Chemistry",
+      "oldChapter": "Some Basic Concepts in Chemistry",
+      "topic": "Physical quantities and measurements in Chemistry; precision and accuracy",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D058",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Classification of matter into solid, liquid and gaseous states",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D059",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Gas laws: Boyle’s law and Charles’s law",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D060",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Graham’s law of diffusion; Avogadro’s law; Dalton’s law of partial pressure",
+      "count2019_23": 5,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D061",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Ideal gas equation; kinetic theory of gases (postulates)",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D062",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Average, RMS and most probable molecular velocities",
+      "count2019_23": 3,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D063",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Real gases and deviation from ideal behaviour",
+      "count2019_23": 12,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D064",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Compressibility factor and van der Waals equation",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D065",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Liquid state: vapour pressure, viscosity and surface tension",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D066",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Classification of solids; amorphous and crystalline solids",
+      "count2019_23": 4,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D067",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Bragg’s law; unit cell and lattices",
+      "count2019_23": 0,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D068",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Packing in solids (fcc, bcc, hcp), voids and unit-cell calculations",
+      "count2019_23": 20,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D069",
+      "subject": "Chemistry",
+      "oldChapter": "States of Matter",
+      "topic": "Imperfections in solids; electrical and magnetic properties of solids",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D070",
+      "subject": "Chemistry",
+      "oldChapter": "Atomic Structure",
+      "topic": "Thomson and Rutherford atomic models and their limitations",
+      "count2019_23": 2,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D071",
+      "subject": "Chemistry",
+      "oldChapter": "Surface Chemistry",
+      "topic": "Adsorption: physisorption and chemisorption",
+      "count2019_23": 32,
+      "count2024_26": 3,
+      "evidence": "recurring"
+    },
+    {
+      "id": "D072",
+      "subject": "Chemistry",
+      "oldChapter": "Surface Chemistry",
+      "topic": "Freundlich and Langmuir adsorption isotherms",
+      "count2019_23": 3,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D073",
+      "subject": "Chemistry",
+      "oldChapter": "Surface Chemistry",
+      "topic": "Catalysis: homogeneous, heterogeneous and enzyme catalysis",
+      "count2019_23": 10,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D074",
+      "subject": "Chemistry",
+      "oldChapter": "Surface Chemistry",
+      "topic": "Colloidal state: solutions, colloids, suspensions and classification of colloids",
+      "count2019_23": 39,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D075",
+      "subject": "Chemistry",
+      "oldChapter": "Surface Chemistry",
+      "topic": "Emulsions and their characteristics",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D076",
+      "subject": "Chemistry",
+      "oldChapter": "General Principles and Processes of Isolation of Metals",
+      "topic": "Modes of occurrence of elements; minerals and ores",
+      "count2019_23": 40,
+      "count2024_26": 4,
+      "evidence": "recurring"
+    },
+    {
+      "id": "D077",
+      "subject": "Chemistry",
+      "oldChapter": "General Principles and Processes of Isolation of Metals",
+      "topic": "Extraction of aluminium, copper, zinc and iron; refining",
+      "count2019_23": 11,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D078",
+      "subject": "Chemistry",
+      "oldChapter": "Hydrogen",
+      "topic": "Position of hydrogen in the periodic table; isotopes, preparation and uses",
+      "count2019_23": 12,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D079",
+      "subject": "Chemistry",
+      "oldChapter": "Hydrogen",
+      "topic": "Water and heavy water",
+      "count2019_23": 8,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D080",
+      "subject": "Chemistry",
+      "oldChapter": "Hydrogen",
+      "topic": "Hydrogen peroxide; classification of hydrides",
+      "count2019_23": 16,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D081",
+      "subject": "Chemistry",
+      "oldChapter": "Hydrogen",
+      "topic": "Hydrogen as a fuel",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D082",
+      "subject": "Chemistry",
+      "oldChapter": "s-Block Elements",
+      "topic": "Group 1 and 2 elements: general trends and diagonal relationships",
+      "count2019_23": 21,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D083",
+      "subject": "Chemistry",
+      "oldChapter": "s-Block Elements",
+      "topic": "Sodium carbonate, sodium hydroxide and sodium hydrogen carbonate",
+      "count2019_23": 6,
+      "count2024_26": 4,
+      "evidence": "recurring"
+    },
+    {
+      "id": "D084",
+      "subject": "Chemistry",
+      "oldChapter": "s-Block Elements",
+      "topic": "Lime, limestone, Plaster of Paris and cement",
+      "count2019_23": 8,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D085",
+      "subject": "Chemistry",
+      "oldChapter": "s-Block Elements",
+      "topic": "Biological significance of sodium, potassium, magnesium and calcium",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D086",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 13: boron and aluminium compounds",
+      "count2019_23": 9,
+      "count2024_26": 6,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D087",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 14: catenation, carbon allotropes and oxides, silicates, zeolites and silicones",
+      "count2019_23": 5,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D088",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 15: nitrogen, phosphorus, ammonia, nitric acid and phosphine",
+      "count2019_23": 29,
+      "count2024_26": 9,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D089",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 15: oxides and oxoacids of nitrogen and phosphorus",
+      "count2019_23": 17,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D090",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 16: ozone and allotropic forms of sulphur",
+      "count2019_23": 3,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D091",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 16: sulphuric acid",
+      "count2019_23": 9,
+      "count2024_26": 7,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D092",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 17: hydrochloric acid, hydrogen halides and interhalogen compounds",
+      "count2019_23": 10,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D093",
+      "subject": "Chemistry",
+      "oldChapter": "p-Block Elements",
+      "topic": "Group 18: noble gases and xenon compounds",
+      "count2019_23": 21,
+      "count2024_26": 12,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D094",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Environmental pollution: atmospheric, water and soil",
+      "count2019_23": 12,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D095",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Tropospheric gaseous pollutants",
+      "count2019_23": 24,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D096",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Greenhouse effect, global warming and acid rain",
+      "count2019_23": 4,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D097",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Particulate pollutants",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D098",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Stratospheric pollution and ozone depletion",
+      "count2019_23": 16,
+      "count2024_26": 3,
+      "evidence": "recurring"
+    },
+    {
+      "id": "D099",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Water pollution",
+      "count2019_23": 15,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    },
+    {
+      "id": "D100",
+      "subject": "Chemistry",
+      "oldChapter": "Environmental Chemistry",
+      "topic": "Soil pollution and pesticides",
+      "count2019_23": 4,
+      "count2024_26": 2,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D101",
+      "subject": "Chemistry",
+      "oldChapter": "Polymers",
+      "topic": "Classification of polymers; addition, condensation and copolymerisation",
+      "count2019_23": 55,
+      "count2024_26": 5,
+      "evidence": "repeated"
+    },
+    {
+      "id": "D102",
+      "subject": "Chemistry",
+      "oldChapter": "Polymers",
+      "topic": "Natural and synthetic rubber; vulcanisation",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D103",
+      "subject": "Chemistry",
+      "oldChapter": "Polymers",
+      "topic": "Polythene, nylon, polyester and bakelite",
+      "count2019_23": null,
+      "count2024_26": null,
+      "evidence": "not-countable"
+    },
+    {
+      "id": "D104",
+      "subject": "Chemistry",
+      "oldChapter": "Chemistry in Everyday Life",
+      "topic": "Chemicals in medicines",
+      "count2019_23": 26,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D105",
+      "subject": "Chemistry",
+      "oldChapter": "Chemistry in Everyday Life",
+      "topic": "Chemicals in food: preservatives and artificial sweeteners",
+      "count2019_23": 6,
+      "count2024_26": 1,
+      "evidence": "isolated"
+    },
+    {
+      "id": "D106",
+      "subject": "Chemistry",
+      "oldChapter": "Chemistry in Everyday Life",
+      "topic": "Cleansing agents: soaps and detergents",
+      "count2019_23": 11,
+      "count2024_26": 0,
+      "evidence": "no-keyword-match"
+    }
+  ]
+}
