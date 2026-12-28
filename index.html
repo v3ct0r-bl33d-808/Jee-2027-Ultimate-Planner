@@ -1732,6 +1732,31 @@
             const map = auditChapterMap[subject] || {};
             return deletedTopicAuditRecords.filter(record => (map[record.oldChapter] || []).includes(chapterTitle));
         }
+
+        function renderUnmappedAuditRecords(container, subjectKey) {
+            const subject = subjectKey === "math" ? "Mathematics" : subjectKey === "physics" ? "Physics" : "Chemistry";
+            const mappedChapters = new Set(Object.values(auditChapterMap[subject] || {}).flat());
+            const unmapped = deletedTopicAuditRecords.filter(record => record.subject === subject &&
+                !(auditChapterMap[subject]?.[record.oldChapter] || []).some(title => mappedChapters.has(title)));
+            if (!unmapped.length) return;
+            const rows = unmapped.map(record => {
+                const evidence = auditEvidenceLabels[record.evidence] || auditEvidenceLabels["not-countable"];
+                return `<div class="rounded-xl border border-slate-800 bg-slate-950/55 p-3 space-y-1">
+                    <div class="flex flex-wrap justify-between gap-2"><strong class="text-xs text-slate-100">${auditEscape(record.topic)}</strong><span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${evidence.cls}">${evidence.label}</span></div>
+                    <div class="text-[10px] text-slate-400">${auditEscape(record.oldChapter)} · 2019–23: ${record.count2019_23 === null ? "Not counted" : record.count2019_23} · 2024–26: ${record.count2024_26 === null ? "Not counted" : record.count2024_26}</div>
+                </div>`;
+            }).join("");
+            container.insertAdjacentHTML("beforeend", `
+                <section class="glass-panel rounded-3xl p-5 space-y-3 border border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-white">Additional audit entries · no exact chapter-card match</h3>
+                        <span class="text-xs font-bold text-slate-300">${unmapped.length} topics</span>
+                    </div>
+                    <p class="text-xs text-slate-400">These records belong to older syllabus sections that do not have a direct equivalent in the current extra-revision chapter list. They are kept visible rather than forced into an unrelated chapter.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">${rows}</div>
+                </section>`);
+        }
+
         function renderChapterAudit(chapter) {
             const panel = document.getElementById("audit-card-" + chapter.id);
             const status = document.getElementById("audit-status-" + chapter.id);
@@ -1922,6 +1947,7 @@
                 container.insertAdjacentHTML('beforeend', cardMarkup);
                 if (deletedTopicAuditMeta) renderChapterAudit(ch);
             });
+            if (deletedTopicAuditMeta) renderUnmappedAuditRecords(container, currentSubject);
 
             lucide.createIcons();
         }
