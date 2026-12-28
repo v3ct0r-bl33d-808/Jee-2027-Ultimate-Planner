@@ -11,6 +11,8 @@ const hub = read("study-hub.html");
 const home = read("index.html");
 const roadmap = read("roadmap.html");
 const readme = read("README.md");
+const audit = JSON.parse(read("deleted-topic-audit.json"));
+const auditPage = read("deleted-topic-audit.html");
 
 assert.equal(syllabus.exam, "JEE Main 2027 Paper 1 (B.E./B.Tech.)");
 assert.equal(syllabus.units.length, 54, "Expected 54 official Paper 1 units");
@@ -21,6 +23,22 @@ assert.deepEqual(
 );
 assert.equal(new Set(syllabus.units.map((u) => u.id)).size, 54, "Unit IDs must be unique");
 assert.equal(syllabus.units.reduce((n, u) => n + u.topics.length, 0), 323, "Expected 323 official syllabus checklist prompts");
+assert.equal(audit.records.length, 106, "Expected 106 removed-topic audit entries");
+assert.deepEqual(
+  Object.fromEntries(["Mathematics", "Physics", "Chemistry"].map((s) => [s, audit.records.filter((r) => r.subject === s).length])),
+  { Mathematics: 24, Physics: 32, Chemistry: 50 },
+  "Expected 24/32/50 removed-topic audit split"
+);
+assert.equal(new Set(audit.records.map((r) => r.id)).size, 106, "Audit IDs must be unique");
+for (const item of audit.records) {
+  assert.ok(item.topic && item.oldChapter, "Each audit entry needs a topic and old chapter");
+  assert.ok(item.count2019_23 === null || (Number.isInteger(item.count2019_23) && item.count2019_23 >= 0), "Invalid older PYQ count");
+  assert.ok(item.count2024_26 === null || (Number.isInteger(item.count2024_26) && item.count2024_26 >= 0), "Invalid recent PYQ count");
+  const expectedEvidence = item.count2024_26 === null ? "not-countable" :
+    item.count2024_26 >= 5 ? "repeated" : item.count2024_26 >= 3 ? "recurring" :
+    item.count2024_26 >= 1 ? "isolated" : "no-keyword-match";
+  assert.equal(item.evidence, expectedEvidence, "Incorrect PYQ evidence band");
+}
 for (const unit of syllabus.units) {
   assert.ok(unit.official, `${unit.id} must be marked official`);
   assert.ok(unit.title && unit.topics.length, `${unit.id} must have a title and topics`);
@@ -35,6 +53,10 @@ const scriptStart = hub.indexOf("<script>");
 const scriptEnd = hub.indexOf("</script>", scriptStart);
 assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, "Study hub must contain its app script");
 new vm.Script(hub.slice(scriptStart + 8, scriptEnd), { filename: "study-hub.html" });
+const auditScriptStart = auditPage.indexOf("<script>");
+const auditScriptEnd = auditPage.indexOf("</script>", auditScriptStart);
+assert.ok(auditScriptStart >= 0 && auditScriptEnd > auditScriptStart, "Deleted-topic audit must contain its app script");
+new vm.Script(auditPage.slice(auditScriptStart + 8, auditScriptEnd), { filename: "deleted-topic-audit.html" });
 
 for (const id of ["view-dashboard", "view-syllabus", "view-planner", "view-revision", "view-settings"]) {
   assert.ok(hub.includes(`id="${id}"`), `Missing app section: ${id}`);
@@ -60,6 +82,11 @@ assert.ok(hub.includes("Shakti's JEE Main 2027 Command Centre"), "Personalised d
 
 assert.ok(home.includes('src="./study-hub.html"'), "Main homepage must embed the new study hub");
 assert.ok(home.includes('id="nav-study"'), "Main navigation must expose the study hub");
+assert.ok(home.includes("./deleted-topic-audit.html"), "Main dashboard must link to the deleted-topic PYQ audit");
+assert.ok(auditPage.includes("No topic is a guaranteed safe skip"), "Audit must avoid guaranteed skip claims");
+assert.ok(auditPage.includes("keyword mentions"), "Audit must disclose keyword-count limitations");
+assert.ok(auditPage.includes("preparation of lyophilic and lyophobic sols"), "Audit must flag retained Chemistry practical overlap");
+assert.ok(readme.includes("Deleted-topic and PYQ risk audit"), "README must document the deleted-topic audit");
 assert.ok(hub.includes('href="./index.html" target="_top"'), "Study hub return link must escape the homepage iframe");
 assert.ok(roadmap.includes('href="./study-hub.html" target="_top"'), "Roadmap link to study hub must navigate at top level");
 for (const id of ["view-syllabus", "view-tests", "view-analytics", "view-predictor", "view-news", "view-roadmap"]) {
@@ -79,4 +106,5 @@ assert.equal(sample.correct * 4 - sample.wrong, 55);
 console.log("PASS: syllabus structure (54 units / 323 prompts / 14-20-20 split)");
 console.log("PASS: study-hub JavaScript syntax and required UI controls");
 console.log("PASS: home navigation preserves all original dashboard views");
+console.log("PASS: deleted-topic audit data (106 rows / 24-32-50 split) and page script");
 console.log("PASS: source, README and marking-rule sanity checks");
