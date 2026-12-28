@@ -50,6 +50,27 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:
   </section>
 
   <section class="panel">
+    <h2>How much recent PYQ evidence exists?</h2>
+    <p>These are counts of the 106 removed-topic entries grouped by the third-party scan’s 2024–2026 keyword mentions. They measure evidence in that dataset only—not the chance of appearing in JEE Main 2027.</p>
+    <div class="kpis" style="margin:12px 0 0">
+      <div class="kpi"><small>5+ mentions · repeated</small><strong id="evRepeated">10</strong><span>Highest observed keyword frequency</span></div>
+      <div class="kpi"><small>3–4 mentions · recurring</small><strong id="evRecurring">5</strong><span>Some repeated evidence</span></div>
+      <div class="kpi"><small>1–2 mentions · isolated</small><strong id="evIsolated">21</strong><span>Limited observed evidence</span></div>
+      <div class="kpi"><small>0 keyword matches</small><strong id="evZero">46</strong><span>Not proof of zero probability</span></div>
+    </div>
+    <div class="overlap" style="margin-top:12px">
+      <h3>24 entries cannot be reliably counted</h3>
+      <p id="evUncount">The source did not provide a defensible numerical count for these items. “Not counted” must not be interpreted as zero.</p>
+    </div>
+    <div class="tablewrap" style="margin-top:14px">
+      <table style="min-width:620px">
+        <thead><tr><th>Subject</th><th>Total entries</th><th>5+ mentions</th><th>3–4</th><th>1–2</th><th>0 matches</th><th>Not counted</th></tr></thead>
+        <tbody id="subjectBreakdown"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
     <h2>Topic-by-topic PYQ evidence</h2>
     <p>Counts below are reported keyword mentions in a question bank: 110 papers from 2019–2023 and 58 papers from 2024–2026. They are not official NTA counts, and the recent number is not a forecast of the 2027 paper.</p>
     <div class="legend">
@@ -146,6 +167,21 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:
  };
  const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const countText = value => value === null ? "Not counted" : String(value);
+ function updateEvidenceSummary(){
+  const bands={
+   repeated:records.filter(r=>r.evidence==="repeated").length,
+   recurring:records.filter(r=>r.evidence==="recurring").length,
+   isolated:records.filter(r=>r.evidence==="isolated").length,
+   zero:records.filter(r=>r.evidence==="no-keyword-match").length,
+   uncount:records.filter(r=>r.evidence==="not-countable").length
+  };
+  for(const [key,id] of [["repeated","evRepeated"],["recurring","evRecurring"],["isolated","evIsolated"],["zero","evZero"]]) document.getElementById(id).textContent=bands[key];
+  document.getElementById("evUncount").textContent=bands.uncount+" entries have no defensible numerical count in the source dataset. “Not counted” must not be interpreted as zero.";
+  document.getElementById("subjectBreakdown").innerHTML=["Mathematics","Physics","Chemistry"].map(subject=>{
+   const a=records.filter(r=>r.subject===subject),n=key=>a.filter(r=>r.evidence===key).length;
+   return `<tr><td class="topic">${escapeHtml(subject)}</td><td class="num">${a.length}</td><td>${n("repeated")}</td><td>${n("recurring")}</td><td>${n("isolated")}</td><td>${n("no-keyword-match")}</td><td>${n("not-countable")}</td></tr>`;
+  }).join("");
+ }
  function render(){
   const q = document.getElementById("search").value.trim().toLowerCase();
   const subject = document.getElementById("subject").value;
@@ -183,6 +219,7 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:
    const payload = await response.json();
    if(!Array.isArray(payload.records) || payload.records.length!==106) throw new Error("Audit dataset failed its 106-item integrity check.");
    records = payload.records;
+   updateEvidenceSummary();
    statusEl.textContent = "Verified audit dataset loaded.";
    render();
   }catch(error){
