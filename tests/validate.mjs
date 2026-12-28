@@ -83,6 +83,11 @@ assert.ok(hub.includes("Shakti's JEE Main 2027 Command Centre"), "Personalised d
 assert.ok(home.includes('src="./study-hub.html"'), "Main homepage must embed the new study hub");
 assert.ok(home.includes('id="nav-study"'), "Main navigation must expose the study hub");
 assert.ok(home.includes("./deleted-topic-audit.html"), "Main dashboard must link to the deleted-topic PYQ audit");
+
+assert.ok(home.includes('id="primary-nav-range"') && home.includes("function syncPrimaryNavSlider"), "Horizontal menu slider controls missing");
+assert.ok(home.includes("function renderChapterAudit") && home.includes("auditChapterMap"), "Per-chapter deleted-topic/PYQ evidence integration missing");
+assert.ok(home.includes("deleted-topic-audit.json") && home.includes("payload.records.length !== 106"), "Main dashboard must load and integrity-check the full audit dataset");
+assert.ok(home.includes("No item is a guaranteed safe skip"), "Integrated audit warning must avoid safe-skip claims");
 assert.ok(hub.includes('href="./deleted-topic-audit.html"'), "Study hub must link to the deleted-topic PYQ audit");
 assert.ok(auditPage.includes("No topic is a guaranteed safe skip"), "Audit must avoid guaranteed skip claims");
 assert.ok(auditPage.includes("keyword mentions"), "Audit must disclose keyword-count limitations");
