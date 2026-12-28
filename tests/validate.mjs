@@ -86,6 +86,8 @@ assert.ok(home.includes("./deleted-topic-audit.html"), "Main dashboard must link
 assert.ok(hub.includes('href="./deleted-topic-audit.html"'), "Study hub must link to the deleted-topic PYQ audit");
 assert.ok(auditPage.includes("No topic is a guaranteed safe skip"), "Audit must avoid guaranteed skip claims");
 assert.ok(auditPage.includes("keyword mentions"), "Audit must disclose keyword-count limitations");
+assert.ok(auditPage.includes("id=\"subjectBreakdown\"") && auditPage.includes("function updateEvidenceSummary"), "Audit must show dynamic evidence and subject-level breakdowns");
+assert.ok(auditPage.includes("id=\"evUncount\""), "Audit must distinguish uncountable entries from zero matches");
 assert.ok(auditPage.includes("preparation of lyophilic and lyophobic sols"), "Audit must flag retained Chemistry practical overlap");
 assert.ok(readme.includes("Deleted-topic and PYQ risk audit"), "README must document the deleted-topic audit");
 assert.ok(hub.includes('href="./index.html" target="_top"'), "Study hub return link must escape the homepage iframe");
