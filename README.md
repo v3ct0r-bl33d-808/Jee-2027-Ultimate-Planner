@@ -5,6 +5,7 @@ A static, browser-based study tracker for JEE Main 2027 Paper 1 (B.E./B.Tech.). 
 ## Open the website
 
 - Main dashboard: https://v3ct0r-bl33d-808.github.io/Jee-2027-Ultimate-Planner/
+- Deleted-Topic & PYQ Risk Audit: https://v3ct0r-bl33d-808.github.io/Jee-2027-Ultimate-Planner/deleted-topic-audit.html
 - Shakti Study Command Centre: https://v3ct0r-bl33d-808.github.io/Jee-2027-Ultimate-Planner/study-hub.html
 - 37-Day JNV roadmap: https://v3ct0r-bl33d-808.github.io/Jee-2027-Ultimate-Planner/roadmap.html
 
@@ -29,6 +30,12 @@ All official units remain in the complete plan. Historical frequency is used onl
 - Lower recent frequency: below 0.8.
 
 These bands are descriptive planning labels, not official NTA weightage and not guarantees. The sample is a third-party chapter classification from nine April 2026 JEE Main shifts; mixed-topic attribution and shift variation limit confidence. The UI labels this as low–medium confidence. A lower-frequency official topic remains in the complete syllabus and must not be treated as deleted.
+
+### Deleted-topic and PYQ risk audit
+- Separate, searchable 106-item comparison: 24 Mathematics, 32 Physics and 50 Chemistry topic-level items.
+- Shows earlier (2019–2023) and recent (2024–2026) keyword-mention counts, with an explicit distinction between repeated mentions, isolated mentions, zero keyword matches and items that could not be reliably counted.
+- The comparison is not a list of entire chapters newly deleted in 2027: the items are from a 2023-to-2026 syllabus comparison and were absent by the 2025 syllabus. The current 2027 NTA PDF was checked for retained overlap.
+- The PYQ counts are a third-party keyword scan of 110 earlier and 58 recent papers, not official NTA statistics or a manual expert classification of every question. A zero count is not a safe-skip guarantee; never sacrifice an explicit 2027 syllabus topic to study a removed item.
 
 ### Adaptive study planner
 - Minimum viable focus, Balanced preparation and Complete official syllabus modes.
@@ -93,6 +100,7 @@ The apps use browser `localStorage`; no study records are sent to a server. Data
 2. Official syllabus PDF: https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf
 3. National Testing Agency, JEE Main 2027 Information Bulletin: https://jeemain.nta.nic.in/
 4. TestGuru, chapter-wise JEE Main analysis for nine April 2026 shifts: https://testguru.co/jee-main/chapter-wise-weightage/
+5. Shiwam's Classes, topic-level syllabus comparison and PYQ question-bank keyword scan (2019–2023 and 2024–2026): https://shiwamsclass.com/jee/main-deleted-topics/
 
 NTA does not promise chapter-wise question counts. Third-party analyses differ in how mixed-topic questions are assigned, and paper composition varies by shift and year. This dashboard deliberately displays historical trends as estimates rather than fixed weightage.
 
@@ -116,4 +124,4 @@ The `Validate JEE study dashboard` GitHub Actions workflow runs these checks on 
 - Existing detailed roadmap: `roadmap.html`
 - GitHub Pages workflow: `.github/workflows/pages.yml`
 
-The tracker validates syllabus structure at startup (54 units, split 14/20/20) and shows a clear load error if the JSON cannot be fetched or the structure is inconsistent.
+The tracker validates syllabus structure at startup (54 units, split 14/20/20) and shows a clear load error if the JSON cannot be fetched or the structure is inconsistent. The separate deleted-topic audit validates its 106-row topic dataset before rendering.
