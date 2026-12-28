@@ -86,6 +86,7 @@ assert.ok(home.includes("./deleted-topic-audit.html"), "Main dashboard must link
 
 assert.ok(home.includes('id="primary-nav-range"') && home.includes("function syncPrimaryNavSlider"), "Horizontal menu slider controls missing");
 assert.ok(home.includes("function renderChapterAudit") && home.includes("auditChapterMap"), "Per-chapter deleted-topic/PYQ evidence integration missing");
+assert.ok(home.includes("function renderUnmappedAuditRecords"), "Unmapped audit entries must remain visible rather than being discarded");
 assert.ok(home.includes("deleted-topic-audit.json") && home.includes("payload.records.length !== 106"), "Main dashboard must load and integrity-check the full audit dataset");
 assert.ok(home.includes("No item is a guaranteed safe skip"), "Integrated audit warning must avoid safe-skip claims");
 assert.ok(hub.includes('href="./deleted-topic-audit.html"'), "Study hub must link to the deleted-topic PYQ audit");
