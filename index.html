@@ -312,6 +312,7 @@
                     37-Day Roadmap
                 </button>
                 <button onclick="switchView('study')" id="nav-study" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/70 border border-slate-800"><i data-lucide="target" class="w-4 h-4"></i> Shakti Study Command Centre</button>
+                <a href="./deleted-topic-audit.html" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-950/30 text-amber-200 hover:bg-amber-900/40 border border-amber-900/50"><i data-lucide="shield-alert" class="w-4 h-4"></i> Deleted-Topic &amp; PYQ Audit</a>
             </nav>
         </div>
     </header>
@@ -344,7 +345,7 @@
                         Chapter Highlights & Revision Checklist
                     </h2>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl print-text">
-                        This section keeps the original chapter highlights as an additional revision reference. Its practice groups and old question-count labels are guide labels only, not verified NTA weightage. For complete syllabus coverage, topic-by-topic progress and the evidence-based study plan, use <strong class="text-indigo-300">Shakti Study Command Centre</strong>. No topic or score is guaranteed.
+                        This section keeps the original chapter highlights as an additional revision reference, not an official syllabus or verified NTA weightage list. Complete the current syllabus in <strong class="text-indigo-300">Shakti Study Command Centre</strong>. To check which older topics are absent from the 2027 syllabus and which still appear in recent PYQ scans, open the <a class="text-amber-300 underline font-bold" href="./deleted-topic-audit.html">Deleted-Topic &amp; PYQ Risk Audit</a>. No topic is a guaranteed safe skip.
                     </p>
 
                     <!-- Quick Metric Trackers (SVG Progress Rings Preserved) -->
@@ -1721,9 +1722,10 @@
                         <div class="bg-amber-950/20 border border-amber-900/35 rounded-2xl p-4 space-y-1.5">
                             <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
                                 <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-                                ⚠️ STUDY NOTE · CROSS-CHECK OFFICIAL SYLLABUS
+                                ⚠️ OFFICIAL SYLLABUS &amp; PYQ RISK CHECK
                             </div>
-                            <p class="text-xs text-amber-200/85 leading-relaxed print-text">${ch.safety}</p>
+                            <p class="text-xs text-amber-200/85 leading-relaxed print-text">These are extra revision prompts, not confirmed 2027 syllabus requirements. Check each topic against the official NTA syllabus and the topic-level PYQ evidence before spending study time. A low or zero recent mention count is not proof that a topic is a safe skip.</p>
+                            <a class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 underline" href="./deleted-topic-audit.html">Open full removed-topic and PYQ risk audit →</a>
                         </div>
                     </div>
                 `;
