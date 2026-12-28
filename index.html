@@ -228,6 +228,19 @@
                 background: #eff6ff !important;
             }
         }
+
+        /* Horizontal dashboard menu slider */
+        .primary-nav-shell { position: relative; width: 100%; }
+        .primary-nav { scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+        .primary-nav-controls { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin:0 0 5px; }
+        .nav-scroll-btn { display:inline-flex; align-items:center; justify-content:center; width:28px; height:26px; border:1px solid rgba(100,116,139,.45); border-radius:8px; color:#cbd5e1; background:rgba(15,23,42,.8); }
+        .nav-scroll-btn:hover { color:#fff; border-color:rgba(129,140,248,.7); background:rgba(49,46,129,.45); }
+        .nav-scroll-hint,.nav-range-edge { color:#64748b; font-size:10px; font-weight:700; letter-spacing:.04em; }
+        .nav-range-wrap { display:flex; align-items:center; gap:9px; margin-top:3px; }
+        .nav-range { flex:1; min-width:60px; height:14px; accent-color:#818cf8; cursor:ew-resize; }
+        @media (max-width:640px) { .nav-scroll-hint { display:none; } .primary-nav-controls { margin-bottom:4px; } }
+        @media (prefers-reduced-motion: reduce) { .primary-nav { scroll-behavior:auto; } }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -286,7 +299,13 @@
             </div>
 
             <!-- Unified 5-View Switcher -->
-            <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary sections">
+            <div class="primary-nav-shell">
+                <div class="primary-nav-controls no-print">
+                    <button type="button" class="nav-scroll-btn" onclick="scrollPrimaryNav(-1)" aria-label="Scroll menus left"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                    <span class="nav-scroll-hint">Scroll menus</span>
+                    <button type="button" class="nav-scroll-btn" onclick="scrollPrimaryNav(1)" aria-label="Scroll menus right"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+                <nav id="primary-nav" class="primary-nav flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary sections">
                 <button onclick="switchView('syllabus')" id="nav-syllabus" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-950/60 border border-indigo-500/60">
                     <i data-lucide="check-square" class="w-4 h-4"></i>
                     Chapter Highlights
@@ -314,6 +333,12 @@
                 <button onclick="switchView('study')" id="nav-study" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/70 border border-slate-800"><i data-lucide="target" class="w-4 h-4"></i> Shakti Study Command Centre</button>
                 <a href="./deleted-topic-audit.html" class="nav-pill shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-950/30 text-amber-200 hover:bg-amber-900/40 border border-amber-900/50"><i data-lucide="shield-alert" class="w-4 h-4"></i> Deleted-Topic &amp; PYQ Audit</a>
             </nav>
+                <div class="nav-range-wrap no-print">
+                    <span class="nav-range-edge">Start</span>
+                    <input id="primary-nav-range" class="nav-range" type="range" min="0" max="0" value="0" step="1" aria-label="Scroll horizontally through dashboard menus" oninput="setPrimaryNavScroll(this.value)">
+                    <span class="nav-range-edge">More menus</span>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -1645,6 +1670,162 @@
             }
         }
 
+
+        /* =========================================================
+         * REMOVED-TOPIC / PYQ AUDIT INTEGRATION
+         * ========================================================= */
+        let deletedTopicAuditRecords = [];
+        let deletedTopicAuditMeta = null;
+        const auditChapterMap = {
+            Mathematics: {
+                "Complex Numbers and Quadratic Equations": ["Complex Numbers", "Quadratic Equations"],
+                "Matrices and Determinants": ["Matrices & Determinants"],
+                "Binomial Theorem": ["Binomial Theorem"],
+                "Sequence and Series": ["Sequences & Series"],
+                "Limit, Continuity and Differentiability": ["Limits, Continuity & Differentiability"],
+                "Integral Calculus": ["Definite Integration", "Indefinite Integration", "Area Under Curve"],
+                "Differential Equations": ["Differential Equations"],
+                "Coordinate Geometry": ["Straight Lines", "Circles", "Parabola", "Ellipse", "Hyperbola"],
+                "Three-Dimensional Geometry": ["Three-Dimensional Geometry (3D)"],
+                "Vector Algebra": ["Vector Algebra"],
+                "Statistics and Probability": ["Statistics", "Probability"],
+                "Trigonometry": ["Trigonometric Functions & Equations"]
+            },
+            Physics: {
+                "Physics and Measurement": ["Units, Dimensions & Errors"],
+                "Kinematics": ["Kinematics (1D & 2D Projectile)"],
+                "Gravitation": ["Gravitation"],
+                "Properties of Solids and Liquids": ["Mechanical Properties of Solids", "Mechanical Properties of Fluids", "Thermal Properties of Matter"],
+                "Thermodynamics": ["Thermodynamics & KTG"],
+                "Oscillations and Waves": ["SHM (Oscillations)", "Waves & Sound"],
+                "Current Electricity": ["Current Electricity"],
+                "Magnetic Effects of Current and Magnetism": ["Magnetic Effects of Current", "Magnetism & Matter"],
+                "Electromagnetic Induction and Alternating Currents": ["Electromagnetic Induction (EMI)", "Alternating Current (AC)"],
+                "Optics": ["Ray Optics", "Wave Optics"],
+                "Dual Nature of Matter and Radiation": ["Modern Physics (Dual Nature + Atoms & Nuclei)"],
+                "Atoms and Nuclei": ["Modern Physics (Dual Nature + Atoms & Nuclei)"],
+                "Electronic Devices": ["Semiconductors"]
+            },
+            Chemistry: {
+                "Some Basic Concepts in Chemistry": ["Some Basic Concepts (Mole Concept)"],
+                "Atomic Structure": ["Atomic Structure"],
+                "Surface Chemistry": ["Environmental & Surface Basics"],
+                "p-Block Elements": ["p-Block Elements (Core Trends)"],
+                "Purification and Characterisation of Organic Compounds": ["Purification of Organic Compounds"],
+                "General Principles and Processes of Isolation of Metals": ["Practical Inorganic Chemistry (Salt Analysis)"],
+                "Chemical Kinetics": ["Chemical Kinetics"],
+                "States of Matter": ["Some Basic Concepts (Mole Concept)"],
+                "Environmental Chemistry": ["Environmental & Surface Basics"],
+                "Polymers": ["Environmental & Surface Basics"],
+                "Chemistry in Everyday Life": ["Environmental & Surface Basics"]
+            }
+        };
+        const auditEvidenceLabels = {
+            repeated: { label: "5+ recent mentions", cls: "border-rose-800 bg-rose-950/50 text-rose-200" },
+            recurring: { label: "3–4 recent mentions", cls: "border-amber-800 bg-amber-950/50 text-amber-200" },
+            isolated: { label: "1–2 recent mentions", cls: "border-sky-800 bg-sky-950/50 text-sky-200" },
+            "no-keyword-match": { label: "0 keyword matches", cls: "border-slate-700 bg-slate-900/70 text-slate-300" },
+            "not-countable": { label: "Not reliably counted", cls: "border-violet-800 bg-violet-950/40 text-violet-200" }
+        };
+        const auditEscape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+        function auditRecordsForChapter(subject, chapterTitle) {
+            const map = auditChapterMap[subject] || {};
+            return deletedTopicAuditRecords.filter(record => (map[record.oldChapter] || []).includes(chapterTitle));
+        }
+        function renderChapterAudit(chapter) {
+            const panel = document.getElementById("audit-card-" + chapter.id);
+            const status = document.getElementById("audit-status-" + chapter.id);
+            if (!panel || !status) return;
+            if (!deletedTopicAuditMeta || !deletedTopicAuditRecords.length) {
+                status.textContent = "Audit unavailable";
+                panel.innerHTML = '<p class="text-xs text-slate-400">Could not load the audit dataset. The full audit page remains available.</p>';
+                return;
+            }
+            const subject = currentSubject === "math" ? "Mathematics" : currentSubject === "physics" ? "Physics" : "Chemistry";
+            const records = auditRecordsForChapter(subject, chapter.title);
+            status.textContent = records.length + " linked audit item" + (records.length === 1 ? "" : "s");
+            if (!records.length) {
+                panel.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-xs text-slate-300"><strong class="text-slate-200">No direct chapter match in this audit.</strong><p class="mt-1 text-slate-400">This does not mean the chapter has no syllabus risk; the audit only covers the 106 older topic entries in its comparison set.</p></div>';
+                return;
+            }
+            const counts = records.reduce((acc, r) => { acc[r.evidence] = (acc[r.evidence] || 0) + 1; return acc; }, {});
+            panel.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-2"><span class="block text-[10px] text-slate-400">Linked entries</span><strong class="text-lg text-white">${records.length}</strong></div>
+                    <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-2"><span class="block text-[10px] text-slate-400">Repeated (5+)</span><strong class="text-lg text-rose-300">${counts.repeated || 0}</strong></div>
+                    <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-2"><span class="block text-[10px] text-slate-400">Recurring (3–4)</span><strong class="text-lg text-amber-200">${counts.recurring || 0}</strong></div>
+                    <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-2"><span class="block text-[10px] text-slate-400">Not counted</span><strong class="text-lg text-violet-200">${counts["not-countable"] || 0}</strong></div>
+                </div>
+                <div class="space-y-2">
+                    ${records.map(record => {
+                        const evidence = auditEvidenceLabels[record.evidence] || auditEvidenceLabels["not-countable"];
+                        return `
+                            <div class="rounded-xl border border-slate-800 bg-slate-950/55 p-3 space-y-1.5">
+                                <div class="flex flex-wrap items-start justify-between gap-2">
+                                    <strong class="text-xs text-slate-100 leading-relaxed">${auditEscape(record.topic)}</strong>
+                                    <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${evidence.cls}">${evidence.label}</span>
+                                </div>
+                                <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400">
+                                    <span>2019–23: <b class="text-slate-200">${record.count2019_23 === null ? "Not counted" : record.count2019_23}</b></span>
+                                    <span>2024–26: <b class="text-slate-200">${record.count2024_26 === null ? "Not counted" : record.count2024_26}</b></span>
+                                    <span>Earlier section: ${auditEscape(record.oldChapter)}</span>
+                                </div>
+                            </div>`;
+                    }).join("")}
+                </div>
+                <p class="text-[10px] text-slate-500">Counts are third-party question-bank keyword mentions, not official NTA statistics. A match is a risk signal only—not proof of current syllabus inclusion or a 2027 prediction.</p>
+            `;
+        }
+        async function loadDeletedTopicAudit() {
+            try {
+                const response = await fetch("./deleted-topic-audit.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const payload = await response.json();
+                if (!Array.isArray(payload.records) || payload.records.length !== 106) throw new Error("Audit integrity check failed");
+                deletedTopicAuditRecords = payload.records;
+                deletedTopicAuditMeta = payload;
+                document.querySelectorAll("[id^='audit-card-']").forEach(node => {
+                    const chapterId = node.id.replace("audit-card-", "");
+                    const chapter = Object.values(database).flat().find(item => item.id === chapterId);
+                    if (chapter) renderChapterAudit(chapter);
+                });
+            } catch (error) {
+                deletedTopicAuditMeta = null;
+                document.querySelectorAll("[id^='audit-card-']").forEach(node => {
+                    node.innerHTML = '<p class="text-xs text-slate-400">Audit data could not be loaded. Open the full audit page for the complete evidence table.</p>';
+                });
+                document.querySelectorAll("[id^='audit-status-']").forEach(node => node.textContent = "Audit unavailable");
+                console.warn("Deleted-topic audit integration:", error);
+            }
+        }
+
+        /* Horizontal navigation slider controls */
+        function syncPrimaryNavSlider() {
+            const nav = document.getElementById("primary-nav");
+            const range = document.getElementById("primary-nav-range");
+            if (!nav || !range) return;
+            const max = Math.max(0, nav.scrollWidth - nav.clientWidth);
+            range.max = String(max);
+            range.value = String(Math.min(max, nav.scrollLeft));
+            range.disabled = max === 0;
+        }
+        function setPrimaryNavScroll(value) {
+            const nav = document.getElementById("primary-nav");
+            if (nav) nav.scrollLeft = Number(value) || 0;
+        }
+        function scrollPrimaryNav(direction) {
+            const nav = document.getElementById("primary-nav");
+            if (nav) nav.scrollBy({ left: direction * Math.max(180, nav.clientWidth * 0.65), behavior: "smooth" });
+        }
+        function initPrimaryNavSlider() {
+            const nav = document.getElementById("primary-nav");
+            if (!nav) return;
+            nav.addEventListener("scroll", syncPrimaryNavSlider, { passive: true });
+            window.addEventListener("resize", syncPrimaryNavSlider);
+            requestAnimationFrame(syncPrimaryNavSlider);
+            setTimeout(syncPrimaryNavSlider, 250);
+        }
+
         function renderChapters() {
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
@@ -1719,17 +1900,27 @@
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2 px-1">Suggested revision topics · check with official syllabus</span>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${topicsMarkup}</div>
                         </div>
-                        <div class="bg-amber-950/20 border border-amber-900/35 rounded-2xl p-4 space-y-1.5">
-                            <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-                                ⚠️ OFFICIAL SYLLABUS &amp; PYQ RISK CHECK
+                        <div class="bg-amber-950/20 border border-amber-900/35 rounded-2xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                                    ⚠️ OFFICIAL SYLLABUS &amp; PYQ RISK CHECK
+                                </div>
+                                <span class="text-[10px] text-slate-400" id="audit-status-${ch.id}">Loading topic-level audit…</span>
                             </div>
-                            <p class="text-xs text-amber-200/85 leading-relaxed print-text">These are extra revision prompts, not confirmed 2027 syllabus requirements. Check each topic against the official NTA syllabus and the topic-level PYQ evidence before spending study time. A low or zero recent mention count is not proof that a topic is a safe skip.</p>
-                            <a class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 underline" href="./deleted-topic-audit.html">Open full removed-topic and PYQ risk audit →</a>
+                            <p class="text-xs text-amber-100/85 leading-relaxed print-text">Chapter-linked records below identify older syllabus items not listed as standalone requirements in the 2026/2027 comparison and show reported question-bank keyword mentions. They do not establish that a question is in or out of the 2027 paper. Always use the official NTA syllabus as the controlling document; no item is a guaranteed safe skip.</p>
+                            <div id="audit-card-${ch.id}" class="space-y-2">
+                                <p class="text-xs text-slate-400">The audit data is being loaded. If it does not appear, use the full audit page.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-900/30">
+                                <span class="text-[10px] text-slate-400">Evidence source: third-party PYQ keyword scan · 2019–2026</span>
+                                <a class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 underline" href="./deleted-topic-audit.html">Open full 106-topic audit →</a>
+                            </div>
                         </div>
                     </div>
                 `;
                 container.insertAdjacentHTML('beforeend', cardMarkup);
+                if (deletedTopicAuditMeta) renderChapterAudit(ch);
             });
 
             lucide.createIcons();
@@ -2522,6 +2713,8 @@
             renderTestCatalog();
             runCollegePredictor();
             renderNews();
+            initPrimaryNavSlider();
+            loadDeletedTopicAudit();
             lucide.createIcons();
         };
     </script>
